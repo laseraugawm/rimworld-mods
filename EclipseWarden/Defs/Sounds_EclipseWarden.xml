@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>EW_Sound_Draw</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/Draw</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~38</volumeRange>
+        <pitchRange>0.96~1.05</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_Sheath</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/Sheath</clipPath>
+          </li>
+        </grains>
+        <volumeRange>26~34</volumeRange>
+        <pitchRange>0.96~1.05</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_SlashLight</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/SlashLight</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~42</volumeRange>
+        <pitchRange>0.94~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_SlashHeavy</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/SlashHeavy</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~48</volumeRange>
+        <pitchRange>0.92~1.04</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_Step</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/Step</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~42</volumeRange>
+        <pitchRange>0.95~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_Mark</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/Mark</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~38</volumeRange>
+        <pitchRange>0.97~1.05</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_Ward</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/Ward</clipPath>
+          </li>
+        </grains>
+        <volumeRange>32~40</volumeRange>
+        <pitchRange>0.98~1.04</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_Chain</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/Chain</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~44</volumeRange>
+        <pitchRange>0.95~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_Flare</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/Flare</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~48</volumeRange>
+        <pitchRange>0.94~1.04</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_UltCharge</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/UltCharge</clipPath>
+          </li>
+        </grains>
+        <volumeRange>44~52</volumeRange>
+        <pitchRange>1.0~1.0</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_UltBurst</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/UltBurst</clipPath>
+          </li>
+        </grains>
+        <volumeRange>50~58</volumeRange>
+        <pitchRange>0.98~1.02</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_UltFinish</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/UltFinish</clipPath>
+          </li>
+        </grains>
+        <volumeRange>46~54</volumeRange>
+        <pitchRange>1.0~1.0</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_CutIn</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/CutIn</clipPath>
+          </li>
+        </grains>
+        <onCamera>true</onCamera>
+        <volumeRange>42~50</volumeRange>
+        <pitchRange>1.0~1.0</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>EW_Sound_Hit</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>EW/Hit</clipPath>
+          </li>
+        </grains>
+        <volumeRange>32~42</volumeRange>
+        <pitchRange>0.93~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

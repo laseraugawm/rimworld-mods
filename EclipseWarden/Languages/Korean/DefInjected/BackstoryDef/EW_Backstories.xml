@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EW_Backstory_Child_Observatory.title>천문대 고아</EW_Backstory_Child_Observatory.title>
+  <EW_Backstory_Child_Observatory.titleShort>별지기</EW_Backstory_Child_Observatory.titleShort>
+  <EW_Backstory_Child_Observatory.description>[PAWN_nameDef]은(는) 산꼭대기 천문대에서 자라며 망원경을 돌보고 하늘을 기록했습니다. 어릴 적 개기일식을 처음 본 뒤로, 검은 그림자가 태양을 삼키던 광경을 잊은 적이 없습니다.</EW_Backstory_Child_Observatory.description>
+  <EW_Backstory_Adult_Warden.title>일식의 감시자</EW_Backstory_Adult_Warden.title>
+  <EW_Backstory_Adult_Warden.titleShort>감시자</EW_Backstory_Adult_Warden.titleShort>
+  <EW_Backstory_Adult_Warden.description>[PAWN_nameDef]은(는) 하늘을 지켜보는 비밀 결사의 서약한 수호자였습니다. 결사의 마지막 천문대를 지키며 사브르를 받았고, 황혼의 어스름 속에서 싸우는 법을 익혔습니다.</EW_Backstory_Adult_Warden.description>
+</LanguageData>

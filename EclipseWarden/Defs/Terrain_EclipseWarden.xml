@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TerrainDef ParentName="FloorBase">
+    <defName>EW_UmbraTile</defName>
+    <label>umbra tile</label>
+    <description>Floor tiles of polished black stone shot through with violet veins. They look like the shadow cast during an eclipse.</description>
+    <texturePath>Terrain/EW_UmbraTile</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>245</renderPrecedence>
+    <pathCost>0</pathCost>
+    <statBases>
+      <Beauty>3</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+      <WorkToBuild>500</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>6</Steel>
+      <Gold>1</Gold>
+    </costList>
+    <researchPrerequisites>
+      <li>Smithing</li>
+    </researchPrerequisites>
+    <uiOrder>2040</uiOrder>
+  </TerrainDef>
+
+  <TerrainDef ParentName="FloorBase">
+    <defName>EW_CoronaTile</defName>
+    <label>corona tile</label>
+    <description>Floor tiles with a golden corona pattern inlaid in dark stone. A room paved with them feels as grand as a temple.</description>
+    <texturePath>Terrain/EW_CoronaTile</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>246</renderPrecedence>
+    <pathCost>0</pathCost>
+    <statBases>
+      <Beauty>5</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+      <WorkToBuild>700</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>6</Steel>
+      <Gold>3</Gold>
+    </costList>
+    <researchPrerequisites>
+      <li>Smithing</li>
+    </researchPrerequisites>
+    <uiOrder>2041</uiOrder>
+  </TerrainDef>
+</Defs>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <BackstoryDef>
+    <defName>EW_Backstory_Child_Observatory</defName>
+    <title>observatory orphan</title>
+    <titleShort>stargazer</titleShort>
+    <description>[PAWN_nameDef] grew up in a mountaintop observatory, tending the telescopes and recording the sky. [PAWN_pronoun] first saw a total eclipse as a child and has never forgotten the sight of black swallowing the sun.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Melee>2</Melee>
+      <Artistic>1</Artistic>
+    </skillGains>
+    <spawnCategories>
+      <li>Offworld</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>EW_Backstory_Adult_Warden</defName>
+    <title>eclipse warden</title>
+    <titleShort>warden</titleShort>
+    <description>[PAWN_nameDef] served as a sworn guardian of a hidden order that watches the sky. [PAWN_pronoun] earned a saber by guarding the order's last observatory, and learned to fight in the dim light of dusk.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Melee>6</Melee>
+      <Intellectual>2</Intellectual>
+      <Social>1</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Offworld</li>
+    </spawnCategories>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+  </BackstoryDef>
+</Defs>

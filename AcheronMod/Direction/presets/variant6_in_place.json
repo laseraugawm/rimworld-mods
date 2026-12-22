@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "length": 1.1,
+  "pose": [
+    { "t": 0, "x": 0, "z": 0, "ox": 0, "lift": 0, "lean": 8, "crouch": 0.9, "blade": 13, "ease": "smooth" },
+    { "t": 0.12, "x": 0, "z": 0, "ox": -0.1, "lift": -0.03, "lean": 16, "crouch": 0.82, "blade": -135, "ease": "smooth" },
+    { "t": 0.185, "x": 0, "z": 0, "ox": 0.22, "lift": 0.07, "lean": -4, "crouch": 1, "blade": 62, "ease": "smooth" },
+    { "t": 0.3, "x": 0, "z": 0, "ox": 0.26, "lift": 0.045, "lean": -8, "crouch": 1.02, "blade": 79, "ease": "out" },
+    { "t": 0.5, "x": 0, "z": 0, "ox": 0.26, "lift": 0.03, "lean": -7, "crouch": 1, "blade": 72, "ease": "smooth" },
+    { "t": 0.72, "x": 0, "z": 0, "ox": 0.26, "lift": 0.007, "lean": -6, "crouch": 0.98, "blade": 72, "ease": "smooth" },
+    { "t": 1.1, "x": 0, "z": 0, "ox": 0, "lift": 0, "lean": 4, "crouch": 0.95, "blade": 150, "ease": "smooth" }
+  ],
+  "camera": [
+    { "t": 0, "pos": [-2.7, 0.5, -2.2], "look": [6, 1.05, 1], "fov": 40, "holeX": 0.8, "holeSize": 22, "ease": "smooth" }
+  ],
+  "fx": [
+    { "type": "bladeTrail", "t": 0.12, "end": 0.185, "inner": 0.5, "bulge": 0.18, "life": 0.41 },
+    { "type": "arc", "t": 0.165, "mid": 0.55, "bend": 0.1, "endX": 0.18, "endY": -0.02, "fromFoe": false, "width": 0.13, "flip": true, "twin": false, "life": 0.44 },
+    { "type": "lines", "t": 0.2, "count": 3, "spread": 7, "tilt": 5, "scale": 1, "life": 0.36, "back": 0.55, "dashes": 7 },
+    { "type": "flare", "t": 0.2, "size": 0.46, "life": 0.42, "flat": 0.4 },
+    { "type": "strike", "t": 0.2, "big": false },
+    { "type": "redFlash", "t": 0.2, "amount": 0.1 },
+    { "type": "burst", "t": 0.36, "size": 0.56, "life": 0.7, "axis": 6, "diamond": true },
+    { "type": "strike", "t": 0.36, "big": true },
+    { "type": "redFlash", "t": 0.36, "amount": 0.45 }
+  ]
+}

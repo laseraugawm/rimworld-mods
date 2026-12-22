@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EW_UmbralStep.label>그림자 걸음</EW_UmbralStep.label>
+  <EW_UmbralStep.description>그림자를 타고 대상 지점으로 돌진하여, 처음 닿는 적에게 일식 표식을 새깁니다.
+
+사거리 12 · 재사용 10초 · 일식 표식 1중첩 부여.
+도착 지점의 적은 일식 표식 1중첩을 받습니다.</EW_UmbralStep.description>
+  <EW_CoronaFlurry.label>코로나 난무</EW_CoronaFlurry.label>
+  <EW_CoronaFlurry.description>대상에게 파고들어 3연속 베기를 퍼붓습니다. 한 번에 절단 피해 14입니다.
+
+사거리 8 · 재사용 15초 · 14 피해 × 3회.
+난무는 일식 표식 1중첩을 더하며, 표식이 있는 대상은 이후 타격에서 더 큰 피해를 받습니다.</EW_CoronaFlurry.description>
+  <EW_TotalityVeil.label>개기 장막</EW_TotalityVeil.label>
+  <EW_TotalityVeil.description>자신 주변에 일식의 빛으로 된 장막을 펼칩니다. 5.9칸 안의 아군(자신 포함)이 30초 동안 개기 가호를 얻어 방어력이 오르고 받는 피해가 줄어듭니다.
+
+반경 5.9 · 재사용 30초.
+장막 안 아군: 도검·둔기 방어 +40%, 열 방어 +30%, 받는 피해 -20%.</EW_TotalityVeil.description>
+  <EW_PenumbraChain.label>반영 연쇄</EW_PenumbraChain.label>
+  <EW_PenumbraChain.description>반영(半影)의 번개 사슬을 쏘아, 대상에서 가장 가까운 적으로 최대 5회, 6.9칸 안에서 튕깁니다.
+
+사거리 14 · 재사용 25초 · 도약당 12 피해.
+적중한 적의 일식 표식은 연쇄에 소모되며, 표식이 있는 적은 타격 자체에서 늘어난 피해를 받습니다.</EW_PenumbraChain.description>
+  <EW_SolarFlare.label>태양 플레어</EW_SolarFlare.label>
+  <EW_SolarFlare.description>대상 지점에 태양 불꽃을 떨어뜨려 4.5칸 안의 모든 것을 열 피해 22로 불태웁니다.
+
+사거리 15 · 재사용 20초 · 반경 4.5 · 22 피해.
+적중한 대상은 50% 확률로 불이 붙습니다. 표식이 있는 적은 추가 피해를 입습니다.</EW_SolarFlare.description>
+  <EW_Totality.label>개기일식</EW_Totality.label>
+  <EW_Totality.description>궁극기. 대상 지점 위에 태양빛을 모아 검은 원반을 만든 뒤, 반경 9.9칸의 일식 돔으로 터뜨립니다. 범위 안의 적은 피해 38을 받고(표식이 있는 적은 더 큰 피해), 범위 안의 아군은 개기 가호를 얻습니다.
+
+사거리 20 · 재사용 2분 · 반경 9.9 · 1초 충전.
+컷인 배너와 화면 비네팅이 재생됩니다 (모드 설정에서 끌 수 있습니다).</EW_Totality.description>
+</LanguageData>

@@ -1,0 +1,58 @@
+name: Release build
+
+# main에 푸시할 때마다: 검증 → 설치용 zip 패키징 → GitHub Release 자동 생성
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "README.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate (XML parse + EclipseWarden def cross-check)
+        run: |
+          python3 EclipseWarden/tools/validate_defs.py
+          python3 - <<'PY'
+          import glob, sys, xml.etree.ElementTree as ET
+          bad = 0
+          for p in glob.glob("AcheronMod/**/*.xml", recursive=True):
+              try: ET.parse(p)
+              except ET.ParseError as e: print("XML ERROR", p, e); bad += 1
+          sys.exit(1 if bad else 0)
+          PY
+          test -f EclipseWarden/1.7/Assemblies/EclipseWarden.dll
+          test -f AcheronMod/1.7/Assemblies/AcheronMod.dll
+
+      - name: Package
+        id: pkg
+        run: |
+          VER=$(sed -n 's:.*<modVersion>\(.*\)</modVersion>.*:\1:p' EclipseWarden/About/About.xml | head -1)
+          TAG="v${VER}-build.${GITHUB_RUN_NUMBER}"
+          mkdir -p dist
+          # 모드 폴더마다 <모드이름>-<태그>.zip 하나씩 (풀면 모드 폴더 이름 그대로 나옴)
+          for MOD in EclipseWarden AcheronMod; do
+            zip -qr "dist/${MOD}-${TAG}.zip" "$MOD" -x "*/obj/*" "*/bin/*" "*.pdb"
+          done
+          sha256sum dist/*.zip > dist/SHA256SUMS.txt
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          ls -l dist
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.pkg.outputs.tag }}"
+          gh release create "$TAG" dist/*.zip dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "$TAG" --generate-notes \
+            --notes "설치: EclipseWarden-*.zip 을 풀어 RimWorld/Mods/ 에 넣으세요 (Harmony 필요, 소스 포함). AcheronMod-*.zip 도 풀어서 Mods/ 에 넣으면 됩니다. BGM 2개(FinalBgm, PrepBgm)는 저작권 때문에 빠져 있어 BGM만 나오지 않습니다."

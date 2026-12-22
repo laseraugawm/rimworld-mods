@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- the crater the ultimate leaves: fused glass on the floor, charred walls, a rim of thrown-up rubble -->
+  <TerrainDef Name="AcheronCraterBase" ParentName="NaturalTerrainBase" Abstract="True">
+    <edgeType>FadeRough</edgeType>
+    <fertility>0</fertility>
+    <generatedFilth>Filth_Ash</generatedFilth>
+    <affordances>
+      <li>Light</li>
+      <li>Medium</li>
+      <li>Heavy</li>
+    </affordances>
+    <statBases>
+      <Beauty>-2</Beauty>
+      <BeautyOutdoors>0</BeautyOutdoors>
+      <Cleanliness>-1</Cleanliness>
+    </statBases>
+  </TerrainDef>
+
+  <TerrainDef ParentName="AcheronCraterBase">
+    <defName>Acheron_CraterGlass</defName>
+    <label>fused crater glass</label>
+    <description>Ground melted into dark glass by an unimaginable blow and left to cool in the bottom of a crater.</description>
+    <texturePath>Terrain/Acheron/CraterGlass</texturePath>
+    <renderPrecedence>335</renderPrecedence>
+    <pathCost>1</pathCost>
+  </TerrainDef>
+
+  <TerrainDef ParentName="AcheronCraterBase">
+    <defName>Acheron_CraterSlope</defName>
+    <label>charred crater wall</label>
+    <description>The broken, scorched slope of a huge crater.</description>
+    <texturePath>Terrain/Acheron/CraterSlope</texturePath>
+    <renderPrecedence>340</renderPrecedence>
+    <pathCost>3</pathCost>
+  </TerrainDef>
+
+  <TerrainDef ParentName="AcheronCraterBase">
+    <defName>Acheron_CraterRim</defName>
+    <label>crater rim rubble</label>
+    <description>Rock and earth thrown up into the rim of a huge crater.</description>
+    <texturePath>Terrain/Acheron/CraterRim</texturePath>
+    <renderPrecedence>345</renderPrecedence>
+    <pathCost>4</pathCost>
+    <affordances>
+      <li>Diggable</li>
+    </affordances>
+  </TerrainDef>
+</Defs>

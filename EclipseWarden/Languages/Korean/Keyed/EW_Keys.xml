@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EW_Settings_Title>베스퍼린 — 일식의 감시자</EW_Settings_Title>
+  <EW_Settings_ShowCutIn>궁극기 컷인 표시</EW_Settings_ShowCutIn>
+  <EW_Settings_ShowCutIn_Desc>개기일식 발동 시 컷인 배너를 화면에 표시합니다.</EW_Settings_ShowCutIn_Desc>
+  <EW_Settings_PlaySfx>효과음 재생</EW_Settings_PlaySfx>
+  <EW_Settings_PlaySfx_Desc>이 모드의 효과음(발도, 참격, 스킬, 궁극기)을 재생합니다.</EW_Settings_PlaySfx_Desc>
+  <EW_Settings_FriendlyFire>아군 피해</EW_Settings_FriendlyFire>
+  <EW_Settings_FriendlyFire_Desc>켜면 범위 스킬(태양 플레어, 개기일식 등)이 아군에게도 피해를 줍니다. 기본값은 꺼짐입니다.</EW_Settings_FriendlyFire_Desc>
+  <EW_Settings_Vignette>비네팅 강도: {0}</EW_Settings_Vignette>
+  <EW_Settings_Vignette_Desc>궁극기 연출 중 화면 가장자리가 어두워지는 정도입니다 (0 = 끔, 1 = 최대).</EW_Settings_Vignette_Desc>
+  <EW_Settings_VfxScale>이펙트 크기: {0}</EW_Settings_VfxScale>
+  <EW_Settings_VfxScale_Desc>참격과 코로나 이펙트의 크기 배율입니다. 화면이 번잡하면 낮추세요.</EW_Settings_VfxScale_Desc>
+  <EW_Settings_MarkMaxStacks>일식 표식 최대 중첩: {0}</EW_Settings_MarkMaxStacks>
+  <EW_Settings_MarkMaxStacks_Desc>대상 하나에 쌓일 수 있는 일식 표식의 최대 중첩 수 (1~3). 기본값은 3입니다.</EW_Settings_MarkMaxStacks_Desc>
+  <EW_Settings_Reset>기본값으로 되돌리기</EW_Settings_Reset>
+  <EW_Msg_UltCast>{0}: "개기일식."</EW_Msg_UltCast>
+  <EW_Msg_MarkStacks>일식 표식 {0}/{1}</EW_Msg_MarkStacks>
+  <EW_Msg_NeedSaber>일식의 사브르를 장비해야 합니다.</EW_Msg_NeedSaber>
+</LanguageData>

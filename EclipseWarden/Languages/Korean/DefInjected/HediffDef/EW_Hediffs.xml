@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EW_EclipseMark.label>일식 표식</EW_EclipseMark.label>
+  <EW_EclipseMark.description>사브르가 대상에게 새긴 검은 원반과 황금 코로나의 흔적입니다 (최대 3중첩). 이동 속도를 늦추고, 중첩당 받는 피해를 10% / 20% / 30% 늘립니다. 30초 뒤 사라지며, 일부 스킬이 소모합니다.</EW_EclipseMark.description>
+  <EW_EclipseMark.stages.0.label>1중첩</EW_EclipseMark.stages.0.label>
+  <EW_EclipseMark.stages.1.label>2중첩</EW_EclipseMark.stages.1.label>
+  <EW_EclipseMark.stages.2.label>3중첩 (최대)</EW_EclipseMark.stages.2.label>
+  <EW_TotalityWard.label>개기 가호</EW_TotalityWard.label>
+  <EW_TotalityWard.description>일식의 문양이 몸을 단단하게 하여 방어력을 크게 높이고 받는 피해를 줄입니다. 약 30초 뒤 사라집니다.</EW_TotalityWard.description>
+  <EW_Afterglow.label>여광</EW_Afterglow.label>
+  <EW_Afterglow.description>기술을 쓴 뒤에도 코로나의 온기가 남아 있습니다. 약 20초 동안 이동 속도와 근접 공격 속도가 올라갑니다.</EW_Afterglow.description>
+</LanguageData>

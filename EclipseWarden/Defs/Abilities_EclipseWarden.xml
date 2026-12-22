@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef>
+    <defName>EW_UmbralStep</defName>
+    <label>umbral step</label>
+    <description>Dash through a shadow to the target point and apply Eclipse Mark to the first enemy you reach.
+
+Range 12 · cooldown 10 s · applies 1 Eclipse Mark stack.
+Enemies at your destination receive 1 Eclipse Mark stack.</description>
+    <iconPath>UI/EW_UmbralStep</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>12</range>
+      <warmupTime>0.15</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="EclipseWarden.CompProperties_EW_UmbralStep">
+        <markStacks>1</markStacks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>EW_CoronaFlurry</defName>
+    <label>corona flurry</label>
+    <description>Close in on the target and unleash a rapid 3-hit flurry, each hit 14 cutting damage.
+
+Range 8 · cooldown 15 s · 3 hits × 14 damage.
+Each hit builds Eclipse Mark: the flurry adds 1 stack, and the marked target takes extra damage from the later hits.</description>
+    <iconPath>UI/EW_CoronaFlurry</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>8</range>
+      <warmupTime>0.3</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="EclipseWarden.CompProperties_EW_CoronaFlurry">
+        <hits>3</hits>
+        <damage>14</damage>
+        <hitIntervalTicks>8</hitIntervalTicks>
+        <markStacks>1</markStacks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>EW_TotalityVeil</defName>
+    <label>totality veil</label>
+    <description>Spread a veil of eclipse light around yourself. Every ally within 5.9 cells (you included) gains Totality Ward for 30 seconds, raising armor and reducing damage taken.
+
+Radius 5.9 · cooldown 30 s.
+Friendly pawns inside the veil gain Totality Ward: +40% sharp/blunt armor, +30% heat armor, -20% incoming damage.</description>
+    <iconPath>UI/EW_TotalityVeil</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0</range>
+      <warmupTime>0.4</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetable>false</targetable>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="EclipseWarden.CompProperties_EW_TotalityVeil">
+        <radius>5.9</radius>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>EW_PenumbraChain</defName>
+    <label>penumbra chain</label>
+    <description>Fire a chain of penumbra lightning that leaps from the target to the nearest enemy, up to 5 times within 6.9 cells.
+
+Range 14 · cooldown 25 s · 12 damage per jump.
+Eclipse Marks on the enemies it hits are consumed by the chain; marked enemies take increased damage from the hit itself.</description>
+    <iconPath>UI/EW_PenumbraChain</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>14</range>
+      <warmupTime>0.35</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="EclipseWarden.CompProperties_EW_PenumbraChain">
+        <maxJumps>5</maxJumps>
+        <jumpRadius>6.9</jumpRadius>
+        <damage>12</damage>
+        <consumeMarks>true</consumeMarks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>EW_SolarFlare</defName>
+    <label>solar flare</label>
+    <description>Call down a sun flare on the target point, burning everything within 4.5 cells for 22 heat damage.
+
+Range 15 · cooldown 20 s · radius 4.5 · 22 damage.
+Each victim has a 50% chance to catch fire. Marked enemies take bonus damage.</description>
+    <iconPath>UI/EW_SolarFlare</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>15</range>
+      <warmupTime>0.5</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="EclipseWarden.CompProperties_EW_SolarFlare">
+        <radius>4.5</radius>
+        <damage>22</damage>
+        <burnChance>0.5</burnChance>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>EW_Totality</defName>
+    <label>totality</label>
+    <description>Ultimate. Gather the sun's light into a black disc over the target point, then shatter it in an eclipse dome of radius 9.9. Enemies inside take 38 damage (marked enemies take even more), and allies inside gain Totality Ward.
+
+Range 20 · cooldown 2 min · radius 9.9 · 1 s charge.
+A cut-in banner and screen vignette play (can be turned off in the mod settings).</description>
+    <iconPath>UI/EW_Totality</iconPath>
+    <cooldownTicksRange>7200</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>20</range>
+      <warmupTime>1.0</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="EclipseWarden.CompProperties_EW_Totality">
+        <radius>9.9</radius>
+        <chargeTicks>60</chargeTicks>
+        <domeTicks>90</domeTicks>
+        <damage>38</damage>
+        <allyWardRadius>9.9</allyWardRadius>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

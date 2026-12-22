@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Acheron_Katana.label>아케론의 태도</Acheron_Katana.label>
+  <Acheron_Katana.description>보랏빛 불꽃 문양이 새겨진 흰 장도. 손잡이는 검은 끈과 붉은 끈으로 감겨 있다.\n\n칼은 늘 칼집에 들어 있다. 평타는 비술이 되어, 사라졌다가 대상 앞에서 칼을 뽑아 벤다(최대 5번 연속, 2초마다 1회 충전). 횟수가 없으면 칼집째로 때린다. 공격은 빗나가지 않고 회피할 수도 없다. 들고 있으면 전투 스킬, 비술, 궁극기를 쓸 수 있다.</Acheron_Katana.description>
+  <Acheron_Katana.tools.scabbard.label>칼집</Acheron_Katana.tools.scabbard.label>
+  <Acheron_Katana.tools.pommel.label>칼자루 끝</Acheron_Katana.tools.pommel.label>
+
+  <Acheron_Coat.label>아케론의 코트</Acheron_Coat.label>
+  <Acheron_Coat.description>어깨가 드러나는 긴 코트. 위쪽은 흰색과 보라색이며 소매에 불꽃 문양이 있고, 아래로 갈수록 짙은 보라색과 검은색으로 바뀐다.</Acheron_Coat.description>
+
+  <Acheron_Outfit.label>아케론의 의상</Acheron_Outfit.label>
+  <Acheron_Outfit.description>검은 상의 위에 걸친 짧은 흰 재킷과 보라색 초커, 은색 벨트를 찬 검은 반바지, 짙은 보라색 롱 스타킹.</Acheron_Outfit.description>
+
+  <Acheron_Hair.label>아케론의 머리카락</Acheron_Hair.label>
+  <Acheron_Hair.description>한쪽 눈을 가리는 앞머리에 작은 보라색 장식을 단 긴 보라색 머리. 모자처럼 쓰며, 쓰면 원래 머리카락이 가려진다.</Acheron_Hair.description>
+</LanguageData>

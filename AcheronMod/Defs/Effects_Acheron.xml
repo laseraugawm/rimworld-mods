@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckSlash</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.07</solidTime>
+    <fadeOutTime>0.25</fadeOutTime>
+    <growthRate>0.6</growthRate>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/Slash</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckSpaceTear</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.35</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/SpaceTear</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckBlackHole</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.4</fadeInTime>
+    <solidTime>2.6</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <growthRate>0.08</growthRate>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/BlackHole</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckBlackHoleRing</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.3</fadeInTime>
+    <solidTime>2.6</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <growthRate>-0.15</growthRate>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/BlackHoleRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckAfterimage</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.06</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/Afterimage</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <!-- Special follow-up attack -->
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckSpeedLine</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.25</fadeOutTime>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/SpeedLine</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1, 0.125)</drawSize>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckPillar</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.15</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/LightningPillar</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1, 4)</drawSize>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Acheron_FleckShard</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/Shard</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckInkBurst</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>0.3</fadeOutTime>
+    <growthRate>1.5</growthRate>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/InkBurst</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckNeonArc</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>1.0</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>0.15</growthRate>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/NeonArc</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckVoid</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>1.1</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>0.2</growthRate>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/Void</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>Acheron_FleckBloom</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.03</fadeInTime>
+    <solidTime>0.15</solidTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <growthRate>1.2</growthRate>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/Bloom</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Acheron_FleckPetal</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>1.2</solidTime>
+    <fadeOutTime>0.8</fadeOutTime>
+    <graphicData>
+      <texPath>Things/Acheron/Fx/Petal</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </FleckDef>
+
+</Defs>

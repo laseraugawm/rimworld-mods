@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Katana ===================== -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>Acheron_Katana</defName>
+    <label>Acheron's katana</label>
+    <description>A long white katana with violet flame patterns and a hilt wrapped in black and crimson.\n\nThe blade always stays in its scabbard. Her basic attack becomes the technique: she vanishes, appears in front of the target, draws and cuts (up to 5 in a row, one charge back every 2 seconds). With no charges she strikes with the sheathed blade. Attacks cannot miss or be dodged. Holding it grants the battle skill, the technique and the ultimate.</description>
+    <possessionCount>1</possessionCount>
+    <graphicData>
+      <texPath>Things/Acheron/Katana</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.25</drawSize>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <costList>
+      <Plasteel>100</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToMake>30000</WorkToMake>
+      <Mass>1.6</Mass>
+      <MarketValue>2600</MarketValue>
+    </statBases>
+    <equippedStatOffsets>
+      <MeleeDodgeChance>6</MeleeDodgeChance>
+    </equippedStatOffsets>
+    <tools>
+      <!-- the blade never leaves the scabbard for a plain blow; the technique (AcheronTechnique) does the cutting -->
+      <li>
+        <label>scabbard</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>1.6</cooldownTime>
+        <armorPenetration>0.3</armorPenetration>
+      </li>
+      <li>
+        <label>pommel</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>11</power>
+        <cooldownTime>1.4</cooldownTime>
+      </li>
+    </tools>
+    <recipeMaker>
+      <researchPrerequisite>LongBlades</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>425</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="AcheronMod.CompProperties_AcheronKatana" />
+      <li Class="AcheronMod.CompProperties_GrantAbilities">
+        <abilities>
+          <li>Acheron_OctoboltFlash</li>
+          <li>Acheron_QuadrivalentAscendance</li>
+          <li>Acheron_SlashedDreamCriesInRed</li>
+          <li>Acheron_DreamBloom</li>
+        </abilities>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===================== Coat (shell) ===================== -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>Acheron_Coat</defName>
+    <label>Acheron's coat</label>
+    <description>A long off-shoulder coat: white and violet at the top with flame patterns on the sleeves, fading to deep violet and black at the hem.</description>
+    <possessionCount>1</possessionCount>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Acheron/Apparel/AcheronCoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.05</drawSize>
+    </graphicData>
+    <costList>
+      <Synthread>80</Synthread>
+      <Plasteel>20</Plasteel>
+    </costList>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToMake>20000</WorkToMake>
+      <Mass>2</Mass>
+      <MarketValue>1800</MarketValue>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.4</ArmorRating_Heat>
+      <Insulation_Cold>22</Insulation_Cold>
+      <Insulation_Heat>10</Insulation_Heat>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>0.3</MoveSpeed>
+      <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Acheron/Apparel/Coat/AcheronCoat</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>216</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ===================== Outfit (top, shorts, stockings) ===================== -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>Acheron_Outfit</defName>
+    <label>Acheron's outfit</label>
+    <description>A white cropped jacket over a black top with a violet choker, black shorts with a silver belt, and long dark violet stockings.</description>
+    <possessionCount>1</possessionCount>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Acheron/Apparel/AcheronOutfit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Synthread>50</Synthread>
+    </costList>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>0.6</Mass>
+      <MarketValue>600</MarketValue>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+      <Insulation_Cold>8</Insulation_Cold>
+      <Insulation_Heat>8</Insulation_Heat>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Acheron/Apparel/Outfit/AcheronOutfit</wornGraphicPath>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>217</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ===================== Hair (worn like a hat, hides the pawn's own hair) ===================== -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>Acheron_Hair</defName>
+    <label>Acheron's hair</label>
+    <description>Long violet hair with bangs that cover one eye, held with a small violet ornament. Worn like a hat; it hides the wearer's own hair.</description>
+    <possessionCount>1</possessionCount>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Acheron/Apparel/AcheronHair</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Synthread>20</Synthread>
+    </costList>
+    <thingCategories>
+      <li>Headgear</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>6000</WorkToMake>
+      <Mass>0.2</Mass>
+      <MarketValue>300</MarketValue>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Acheron/Apparel/Hair/AcheronHair</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <renderSkipFlags>
+        <li>Hair</li>
+      </renderSkipFlags>
+      <parentTagDef>ApparelHead</parentTagDef>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>218</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>
