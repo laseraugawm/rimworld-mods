@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Second ultimate (self-cast): pulls the hostile creatures in reach into its scene; three attacks on the player's button, then the finale. Lives in its own file so the
+       personal Abilities_Acheron.xml stays untouched. -->
+  <AbilityDef ParentName="AcheronAbilityBase">
+    <defName>Acheron_DreamBloom</defName>
+    <label>Crimson Bloom of Dreams</label>
+    <description>Needs 9 Dream Fragments and uses 9.
+
+Time stops. She draws, and behind a sheet of red silk the world becomes a black mirror sea under a giant black hole. Up to 12 hostile creatures within 16 cells are pulled in and set down in front of her. She waits for your button (click it, or press E) before each of three attacks, and every blow lands on all of them:
+1. A whirling cut flies out over the water to them; a red flower blooms on them.
+2. She runs straight through them, cutting three times; another flower.
+3. She leaps back at them with one enormous cut.
+Then the last cut breaks the black hole, and every creature that was pulled in takes a heavy blow.
+
+She cannot be hurt while it plays.</description>
+    <iconPath>UI/Acheron/DreamBloom</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.2</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AcheronMod.CompProperties_AcheronDream">
+        <requiredStacks>9</requiredStacks>
+        <cutDamage>35</cutDamage>
+        <bloomDamage>60</bloomDamage>
+        <areaDamage>70</areaDamage>
+        <finaleDamage>160</finaleDamage>
+        <pullRadius>16</pullRadius>
+        <maxPulled>12</maxPulled>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

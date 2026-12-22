@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Acheron_SlashedDream.label>꿈조각</Acheron_SlashedDream.label>
+  <Acheron_SlashedDream.description>싸우는 동안 쌓인다. 태도로 공격할 때마다 +1, 적에게 맞을 때 +1, 적을 처치할 때마다 +1.\n\n전투 스킬은 중첩당 6.5의 피해를 준다. 9중첩이 되면 궁극기를 쓸 수 있다.</Acheron_SlashedDream.description>
+  <Acheron_SlashedDream.stages.full.label>충만</Acheron_SlashedDream.stages.full.label>
+  <Acheron_Transcendence.label>초월 (무적)</Acheron_Transcendence.label>
+  <Acheron_Transcendence.description>궁극기가 펼쳐지는 동안 아케론은 어떤 피해도 받지 않는다.</Acheron_Transcendence.description>
+</LanguageData>

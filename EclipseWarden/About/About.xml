@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Vesperine — Eclipse Warden</name>
+  <author>Original</author>
+  <packageId>Original.EclipseWarden</packageId>
+  <modVersion>1.0.0</modVersion>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+  </loadAfter>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Vesperine — Eclipse Warden is an original character mod themed on the solar eclipse: a black disc ringed with a golden corona.
+
+[Equipment]
+- Eclipse Saber (melee weapon) — every strike applies Eclipse Mark and grants six skills.
+- Vesper Mantle (shell apparel) — protective and fast.
+- Eclipse Circlet (headgear) — better melee accuracy.
+- Vesperine hairstyle, Umbra Tile and Corona Tile floors, and two backstories (observatory orphan / eclipse warden).
+
+[Eclipse Mark]
+Saber strikes stack Eclipse Mark on enemies (max 3, fades after 30 seconds). Each stack slows the target and raises the damage it takes by 10% / 20% / 30%.
+
+[Skills — all granted by the Eclipse Saber]
+1. Umbral Step — dash through shadow to a point and mark the enemy there.
+2. Corona Flurry — rush a target and strike three times in quick succession.
+3. Totality Veil — grant nearby allies Totality Ward (higher armor, less damage taken).
+4. Penumbra Chain — chain lightning that jumps up to 5 times and consumes Eclipse Marks.
+5. Solar Flare — a burst of solar fire on a target area; may set victims alight.
+6. Totality (ultimate) — a cut-in, a screen vignette and an eclipse dome that hits every enemy inside and wards allies.
+
+[Settings]
+Cut-in, sound effects, friendly fire, vignette strength, VFX scale and the maximum Eclipse Mark stacks can all be changed in the mod settings.
+
+Requires Harmony. Safe to add to an existing save. Korean translation included (한국어 지원).</description>
+</ModMetaData>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EW_EclipseSaber.label>일식의 사브르</EW_EclipseSaber.label>
+  <EW_EclipseSaber.description>검은 원반과 황금 코로나가 감도는 가느다란 사브르입니다. 타격할 때마다 대상에게 일식 표식(최대 3중첩)을 새기며, 표식이 있는 적은 모든 피해를 더 크게 받습니다.
+
+6가지 스킬을 부여합니다: 그림자 걸음, 코로나 난무, 개기 장막, 반영 연쇄, 태양 플레어, 궁극기 개기일식.</EW_EclipseSaber.description>
+  <EW_EclipseSaber.tools.0.label>자루머리</EW_EclipseSaber.tools.0.label>
+  <EW_EclipseSaber.tools.1.label>끝</EW_EclipseSaber.tools.1.label>
+  <EW_EclipseSaber.tools.2.label>날</EW_EclipseSaber.tools.2.label>
+  <EW_VesperMantle.label>저녁별 망토</EW_VesperMantle.label>
+  <EW_VesperMantle.description>코로나처럼 반짝이는 실을 덧댄 황혼빛 망토입니다. 방어력이 높고 가벼워서, 저녁 바람이 등을 미는 듯 빠르게 움직일 수 있습니다.</EW_VesperMantle.description>
+  <EW_EclipseCirclet.label>일식의 관</EW_EclipseCirclet.label>
+  <EW_EclipseCirclet.description>개기일식의 순간을 본뜬 검은 원반이 박힌 얇은 금관입니다. 집중력을 높여 근접 전투의 명중률을 올려 줍니다.</EW_EclipseCirclet.description>
+</LanguageData>

@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>꿈의 붉은 개화 · 첫 공격 연출 편집기</title>
+<style>
+  :root { --bg:#141416; --panel:#1c1c20; --line:#2c2c33; --text:#e6e3df; --dim:#9a958f; --red:#e8283c; --coral:#ff8a7a; --ivory:#f3ebe0; --cold:#7fc4d8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.45 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; }
+  header { display:flex; gap:10px; align-items:center; padding:8px 14px; border-bottom:1px solid var(--line); background:#101012; position:sticky; top:0; z-index:5; flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0 12px 0 0; font-weight:600; letter-spacing:.02em; }
+  header h1 b { color:var(--red); }
+  button, select, input { font:inherit; color:var(--text); background:#26262c; border:1px solid #3a3a42; border-radius:5px; padding:4px 9px; }
+  button { cursor:pointer; }
+  button:hover { border-color:#5a5a64; }
+  button.primary { background:#5c1018; border-color:#8a1a26; }
+  button.primary:hover { background:#741522; }
+  .time { font-variant-numeric:tabular-nums; min-width:150px; color:var(--ivory); }
+  main { display:grid; grid-template-columns:minmax(560px,1fr) 360px; gap:12px; padding:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .card h2 { font-size:12px; color:var(--dim); margin:0 0 8px; font-weight:600; letter-spacing:.06em; }
+  #view { width:100%; aspect-ratio:16/9; display:block; border-radius:5px; background:#000; }
+  #tl { width:100%; height:190px; display:block; cursor:pointer; user-select:none; }
+  #top { width:100%; height:260px; display:block; background:#0b0b0d; border-radius:5px; cursor:crosshair; }
+  .row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:6px 0; }
+  .field { display:grid; grid-template-columns:118px 1fr 68px; gap:6px; align-items:center; margin:3px 0; }
+  .field label { color:var(--dim); font-size:12px; }
+  .field input[type=range] { width:100%; accent-color:var(--red); padding:0; }
+  .field input[type=number] { width:68px; padding:2px 4px; }
+  .field.chk { grid-template-columns:118px 1fr; }
+  .hint { color:var(--dim); font-size:12px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:9px; font-size:11px; background:#2a2a30; color:var(--dim); }
+  textarea { width:100%; height:200px; background:#0f0f11; color:#cfc9c2; border:1px solid var(--line); border-radius:5px; font:12px/1.4 Consolas,monospace; padding:8px; }
+  .help li { margin:2px 0; }
+  kbd { background:#2a2a30; border:1px solid #3a3a42; border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:11px; }
+  #msg { color:var(--coral); min-height:18px; }
+  .sep { width:1px; height:22px; background:var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>꿈의 붉은 개화 · <b>첫 공격</b> 연출 편집기</h1>
+  <button id="play" class="primary">▶ 재생</button>
+  <button id="rew">⏮ 처음</button>
+  <button id="stepB">◀ 1프레임</button>
+  <button id="stepF">1프레임 ▶</button>
+  <select id="speed"><option value="0.1">0.1배</option><option value="0.25">0.25배</option><option value="0.5">0.5배</option><option value="1" selected>1배</option></select>
+  <label class="hint"><input type="checkbox" id="loop" checked> 반복</label>
+  <span class="time" id="time">0.000 / 1.100 초</span>
+  <span class="sep"></span>
+  <label class="hint">전체 길이 <input type="number" id="len" step="0.05" min="0.2" max="8" style="width:70px"> 초</label>
+  <span class="sep"></span>
+  <button id="undo" title="Ctrl+Z">↶ 되돌리기</button>
+</header>
+
+<main>
+  <div>
+    <div class="card">
+      <h2>카메라 화면 (게임과 같은 원근 계산 · 그녀와 대상은 단순화한 모양)</h2>
+      <canvas id="view" width="1280" height="720"></canvas>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row" style="margin-top:0">
+        <h2 style="margin:0 8px 0 0">타임라인</h2>
+        <button id="addPose">+ 포즈 키</button>
+        <button id="addCam">+ 카메라 키</button>
+        <select id="fxType"></select>
+        <button id="addFx">+ 효과</button>
+        <span class="hint">키를 끌어서 시간 이동 · 빈 곳 클릭 = 재생 위치 이동 · 줄을 더블클릭 = 그 시간에 키 추가</span>
+      </div>
+      <canvas id="tl" width="1200" height="190"></canvas>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>연출 파일 (first_attack.json)</h2>
+      <div class="row">
+        <button id="save" class="primary">💾 first_attack.json 저장</button>
+        <button id="copy">JSON 복사</button>
+        <button id="open">파일 열기…</button><input type="file" id="file" accept=".json" style="display:none">
+        <button id="apply">아래 글을 적용</button>
+        <button id="reset">기본값으로</button>
+        <span id="msg"></span>
+      </div>
+      <textarea id="json" spellcheck="false"></textarea>
+      <ul class="help hint">
+        <li>저장한 <b>first_attack.json</b>을 <b>모드 폴더/Direction/</b> 에 덮어쓰면, 다음에 궁극기를 쓸 때 첫 공격이 이 파일대로 재생돼요. (게임을 다시 켤 필요 없음)</li>
+        <li>파일이 없거나 틀리면 기본 첫 공격이 나오고, 이유가 게임 로그에 <code>[Acheron] direction</code> 으로 남아요.</li>
+        <li>좌표: <b>x</b> = 그녀(0)에서 대상 쪽(대상 중심 13), <b>y</b> = 높이, <b>z</b> = 깊이(카메라 쪽이 −). 한 칸 ≈ 사람 키의 절반.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>위에서 본 무대 (끌어서 위치 조정)</h2>
+      <canvas id="top" width="720" height="520"></canvas>
+      <div class="hint" style="margin-top:6px">포즈 키를 고르면 <span style="color:var(--ivory)">그녀</span>를, 카메라 키를 고르면 <span style="color:var(--cold)">카메라</span>(가까이 잡기)와 <span style="color:var(--coral)">바라보는 곳</span>을 끌 수 있어요.</div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2 id="insTitle">선택한 키</h2>
+      <div id="ins"><div class="hint">타임라인에서 키를 고르세요.</div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2>단축키</h2>
+      <div class="hint"><kbd>Space</kbd> 재생/정지 · <kbd>←</kbd><kbd>→</kbd> 1프레임 · <kbd>Delete</kbd> 선택 키 삭제 · <kbd>Ctrl</kbd>+<kbd>Z</kbd> 되돌리기 · <kbd>Ctrl</kbd>+<kbd>D</kbd> 선택 키 복제</div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+// ======================================================================== the default: the reference skeleton (no VFX)
+const DEFAULT = {"version": 1, "length": 2.0, "pose": [{"t": 0, "x": 0, "z": 0, "ox": 0, "lift": 0, "lean": 5, "crouch": 0.95, "blade": 15, "back": 0, "reverse": 0, "ease": "smooth"}, {"t": 0.1, "x": 0, "z": 0, "ox": 0, "lift": 0, "lean": 5, "crouch": 0.95, "blade": 16, "back": 0, "reverse": 0, "ease": "smooth"}, {"t": 0.135, "x": 0, "z": 0, "ox": -0.1, "lift": 0.02, "lean": 0, "crouch": 0.98, "blade": 25, "back": 0, "reverse": 0.5, "ease": "smooth"}, {"t": 0.185, "x": 0, "z": 0, "ox": -0.06, "lift": 0.06, "lean": -4, "crouch": 1.02, "blade": 100, "back": 1, "reverse": 1, "ease": "out"}, {"t": 0.215, "x": 0.2, "z": 0.05, "ox": 0.04, "lift": 0.04, "lean": 4, "crouch": 0.96, "blade": 62, "back": 1, "reverse": 1, "ease": "in"}, {"t": 0.24, "x": 0.5, "z": 0.12, "ox": 0.18, "lift": 0.0, "lean": 14, "crouch": 0.88, "blade": 8, "back": 1, "reverse": 1, "ease": "linear"}, {"t": 0.268, "x": 0.7, "z": 0.18, "ox": 0.22, "lift": -0.04, "lean": 22, "crouch": 0.8, "blade": -45, "back": 1, "reverse": 1, "ease": "out"}, {"t": 0.3, "x": 0.8, "z": 0.2, "ox": 0.24, "lift": -0.05, "lean": 26, "crouch": 0.78, "blade": -150, "back": 1, "reverse": 1, "ease": "out"}, {"t": 0.37, "x": 0.9, "z": 0.2, "ox": 0.24, "lift": -0.05, "lean": 24, "crouch": 0.78, "blade": -158, "back": 1, "reverse": 1, "ease": "smooth"}, {"t": 0.43, "x": 1.0, "z": 0.2, "ox": 0.1, "lift": -0.02, "lean": 10, "crouch": 0.84, "blade": -185, "back": 0, "reverse": 1, "ease": "smooth"}, {"t": 0.45, "x": 22.6, "z": -1.6, "ox": 0, "lift": 0, "lean": 8, "crouch": 0.88, "blade": 170, "back": 0, "reverse": 0, "ease": "hold"}, {"t": 0.64, "x": 22.6, "z": -1.6, "ox": -0.05, "lift": 0, "lean": 8, "crouch": 0.86, "blade": 165, "back": 0, "reverse": 0, "ease": "smooth"}, {"t": 0.685, "x": 22.6, "z": -1.6, "ox": 0.2, "lift": -0.02, "lean": 14, "crouch": 0.84, "blade": 8, "back": 0, "reverse": 0, "ease": "out"}, {"t": 0.715, "x": 22.04, "z": -1.39, "ox": 0.05, "lift": 0, "lean": -10, "crouch": 0.95, "blade": 122, "back": 1, "reverse": 0, "ease": "hold"}, {"t": 2.0, "x": 22.04, "z": -1.39, "ox": 0.05, "lift": 0, "lean": -9, "crouch": 0.96, "blade": 116, "back": 1, "reverse": 0, "ease": "smooth"}], "camera": [{"t": 0, "pos": [-2.51, 0.34, -2.09], "look": [13.05, 0.92, 2.08], "fov": 40, "holeX": 0.71, "holeSize": 17.5, "ease": "smooth"}, {"t": 0.13, "pos": [-2.51, 0.34, -2.09], "look": [13.05, 0.92, 2.08], "fov": 40, "holeX": 0.71, "holeSize": 17.5, "ease": "smooth"}, {"t": 0.27, "pos": [-3.3, 0.36, -1.3], "look": [13.2, 0.92, 2.3], "fov": 40, "holeX": 0.7, "holeSize": 17.5, "ease": "out"}, {"t": 0.44, "pos": [-3.0, 0.38, -1.25], "look": [13.2, 0.92, 2.2], "fov": 39, "holeX": 0.7, "holeSize": 17.5, "ease": "smooth"}, {"t": 0.6, "pos": [6, 0.5, -2.4], "look": [16, 0.85, 0.4], "fov": 44, "holeX": 0.64, "holeSize": 18.5, "ease": "in"}, {"t": 0.665, "pos": [25.0, 0.5, -3.0], "look": [17.5, 1.05, 1.2], "fov": 46, "holeX": 0.6, "holeSize": 19, "ease": "in"}, {"t": 0.712, "pos": [24.9, 0.5, -2.98], "look": [17.5, 1.05, 1.2], "fov": 45, "holeX": 0.6, "holeSize": 19, "ease": "smooth"}, {"t": 0.715, "pos": [23.3, 0.55, -3.75], "look": [14.97, 0.87, 4.24], "fov": 45.5, "holeX": 0.62, "holeSize": 19, "ease": "hold"}, {"t": 2.0, "pos": [23.25, 0.55, -3.72], "look": [14.97, 0.86, 4.24], "fov": 44.5, "holeX": 0.62, "holeSize": 19, "ease": "smooth"}], "fx": [{"type": "bladeTrail", "t": 0.19, "end": 0.24, "inner": 0.82, "bulge": 0.06, "life": 0.16}, {"type": "arc", "t": 0.24, "mid": 0.75, "bend": 0.15, "endX": 0.5, "endY": 0.5, "fromFoe": false, "width": 0.07, "flip": true, "twin": false, "life": 0.32, "tip": 0.0}, {"type": "flare", "t": 0.28, "size": 0.42, "life": 0.36, "flat": 0.45}, {"type": "strike", "t": 0.28, "big": false}, {"type": "redFlash", "t": 0.28, "amount": 0.12}, {"type": "lines", "t": 0.29, "count": 3, "spread": 5, "tilt": 6, "scale": 1.0, "life": 0.42, "back": 0.6, "dashes": 4}, {"type": "shake", "t": 0.28, "amount": 0.5}, {"type": "bladeTrail", "t": 0.645, "end": 0.685, "inner": 0.8, "bulge": 0.06, "life": 0.2}, {"type": "burst", "t": 0.715, "size": 0.7, "life": 1.15, "axis": 20, "diamond": true}, {"type": "lines", "t": 0.715, "count": 4, "spread": 6, "tilt": 20, "scale": 1.3, "life": 1.0, "back": 0.9, "dashes": 5}, {"type": "strike", "t": 0.72, "big": true}, {"type": "redFlash", "t": 0.715, "amount": 0.3}, {"type": "shake", "t": 0.715, "amount": 1.2}]};
+
+// the fields of every kind of key: [name, label, min, max, step]  (bool fields: [name, label, "bool"])
+const EASES = [["smooth","부드럽게"],["out","빠르게 시작→감속"],["in","천천히 시작→가속"],["linear","일정하게"],["back","살짝 넘쳤다 돌아옴"],["hold","유지 후 뚝 바뀜(컷)"]];
+const POSE_FIELDS = [["t","시간(초)",0,8,0.005],["x","무대 위치 x (대상 쪽 +)",-8,20,0.05],["z","무대 위치 z (카메라 쪽 −)",-8,8,0.05],["ox","몸 앞뒤 이동",-1.5,1.5,0.01],["lift","몸 띄우기",-0.6,1.5,0.01],["lean","몸 기울기 (앞 +)",-60,60,0.5],["crouch","웅크림 (1 = 똑바로)",0.5,1.3,0.01],["blade","칼 각도 (0 = 앞, 90 = 위)",-360,360,1],["back","등 보이기 (0 앞모습 / 1 뒷모습)",0,1,1],["reverse","칼 거꾸로 쥐기 (0 보통 ~ 1 역수)",0,1,0.05],["edge","칼날 방향 (0 아래 / 0.5 화면 안쪽 / 1 위, 휘두를 땐 자동으로 날이 앞섬)",-1,2,0.05],["reach","칼 원근 (옛 방식, 1로 두세요)",0.25,1,0.01],["yaw","칼 깊이 각도 (+ 보는 쪽 / − 화면 안쪽, 3D)",-90,90,1],["hx","손 앞뒤 (앞 +)",-1,1,0.01],["hy","손 높이 (위 +)",-1,1,0.01],["hz","손 깊이 (보는 쪽 +)",-1,1,0.01],["turn","몸 너비 (1 그대로 / 0에 가까울수록 돌아섬 / 1보다 크면 늘어남)",0.1,1.6,0.01],["show","보이기 (1 보임 / 0 사라짐: 고속이동)",0,1,0.05],["after","잔상 (0→1 떠나는 잔상 진행 / −1→0 도착 잔상 진행)",-1,1,0.02]];
+const CAM_FIELDS = [["t","시간(초)",0,8,0.005],["pos0","카메라 x",-30,40,0.05],["pos1","카메라 높이 y",0.05,25,0.05],["pos2","카메라 z",-40,30,0.05],["look0","바라보는 곳 x",-30,40,0.05],["look1","바라보는 곳 y",-5,20,0.05],["look2","바라보는 곳 z",-30,30,0.05],["fov","화각 (작을수록 확대)",8,100,0.5],["holeX","블랙홀 가로 위치 (0 왼쪽~1 오른쪽)",-0.5,1.5,0.01],["holeSize","블랙홀 크기 (도)",3,70,0.5]];
+const FX = {
+  bladeTrail: { label: "칼 궤적 (칼날이 지나간 자리)", color: "#ff4a5c", dur: f => f.life, fields: [["t","휘두름 시작",0,8,0.005],["end","휘두름 끝",0,8,0.005],["inner","안쪽 반경 (칼 길이 비율)",0,1,0.01],["bulge","바깥 부풀림",0,0.8,0.01],["life","남아 있는 시간",0.05,2,0.01]] },
+  arc: { label: "날아가는 참격 (손/칼끝 → 대상)", color: "#ff8a7a", dur: f => f.life, fields: [["t","시작 시간",0,8,0.005],["mid","휨 위치 (0 칼끝~1 대상)",0,1,0.01],["bend","휨 정도 (+ 위로)",-0.6,0.6,0.005],["endX","끝점 가로 (대상 기준)",-1,1.5,0.01],["endY","끝점 세로 (대상 기준)",-0.8,0.8,0.01],["width","두께",0.01,0.4,0.005],["life","남아 있는 시간",0.05,2,0.01],["flip","몸통이 반대쪽","bool"],["tip","시작점 (0 손 ~ 1 칼끝)",0,1,0.01],["twin","두 줄","bool"],["fromFoe","휨을 대상 높이 기준으로","bool"]] },
+  lines: { label: "직선 다발 (대상 관통)", color: "#e8283c", dur: f => f.life, fields: [["t","시작 시간",0,8,0.005],["count","줄 수",1,12,1],["spread","줄 사이 각도",0,40,0.5],["tilt","전체 기울기",-60,60,0.5],["scale","굵기",0.2,3,0.05],["life","남아 있는 시간",0.05,2,0.01],["back","뒤로 뻗는 길이",0,2,0.01],["dashes","잔선 수 (줄마다)",0,30,1]] },
+  flare: { label: "착지 섬광 (대상 발밑, 납작)", color: "#f3ebe0", dur: f => f.life, fields: [["t","시작 시간",0,8,0.005],["size","크기",0.05,2,0.01],["life","남아 있는 시간",0.05,2,0.01],["flat","납작함 (1 = 둥글게)",0.1,1,0.01]] },
+  burst: { label: "가시 섬광 (마름모 심)", color: "#ffffff", dur: f => f.life, fields: [["t","시작 시간",0,8,0.005],["size","크기",0.05,2,0.01],["life","남아 있는 시간",0.05,2,0.01],["axis","가시 방향 (도)",-90,90,0.5],["diamond","가운데 마름모","bool"]] },
+  strike: { label: "실제 타격 (피해 들어감)", color: "#7fc4d8", dur: () => 0.03, fields: [["t","시간",0,8,0.005],["big","큰 타격 (흔들림 큼)","bool"]] },
+  redFlash: { label: "붉은 화면", color: "#b0162a", dur: f => Math.min(1, f.amount / 2.2), fields: [["t","시간",0,8,0.005],["amount","세기",0,1.5,0.01]] },
+  whiteFlash: { label: "흰 화면", color: "#cfcfcf", dur: f => Math.min(1, f.amount / 4.5), fields: [["t","시간",0,8,0.005],["amount","세기",0,1.5,0.01]] },
+  shake: { label: "화면 흔들림", color: "#9a958f", dur: f => Math.min(1, f.amount / 3.5), fields: [["t","시간",0,8,0.005],["amount","세기",0,3,0.05]] }
+};
+const FX_DEFAULT = {
+  bladeTrail: { end: 0.065, inner: 0.5, bulge: 0.18, life: 0.41 }, arc: { mid: 0.55, bend: 0.1, endX: 0.18, endY: -0.02, fromFoe: false, width: 0.13, flip: true, twin: false, life: 0.44, tip: 0.9 },
+  lines: { count: 3, spread: 7, tilt: 5, scale: 1, life: 0.36, back: 0.55, dashes: 7 }, flare: { size: 0.46, life: 0.42, flat: 0.4 }, burst: { size: 0.56, life: 0.7, axis: 6, diamond: true },
+  strike: { big: false }, redFlash: { amount: 0.45 }, whiteFlash: { amount: 0.5 }, shake: { amount: 1 }
+};
+
+// ======================================================================== state
+const $ = id => document.getElementById(id);
+let D = load() || clone(DEFAULT);
+let T = 0, playing = false, sel = null, undoStack = [], lastFrame = performance.now(), holdEnd = 0;
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function load() { try { const s = localStorage.getItem("acheron_first_attack_v5"); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function persist() { try { localStorage.setItem("acheron_first_attack_v5", JSON.stringify(D)); } catch (e) {} }
+function pushUndo() { undoStack.push(JSON.stringify(D)); if (undoStack.length > 200) undoStack.shift(); }
+function changed(rebuildIns) { sortAll(); persist(); $("json").value = toJson(); if (rebuildIns) inspector(); }
+function sortAll() {
+  const pick = sel ? sel.obj : null;
+  D.pose.sort((a, b) => a.t - b.t); D.camera.sort((a, b) => a.t - b.t); D.fx.sort((a, b) => a.t - b.t);
+  if (pick) { const list = sel.kind === "pose" ? D.pose : sel.kind === "cam" ? D.camera : D.fx; sel.i = list.indexOf(pick); }
+}
+function toJson() {
+  const r = n => Math.round(n * 1000) / 1000;
+  const clean = o => { const c = {}; for (const k in o) c[k] = typeof o[k] === "number" ? r(o[k]) : Array.isArray(o[k]) ? o[k].map(r) : o[k]; return c; };
+  let s = '{\n  "version": 1,\n  "length": ' + r(D.length) + ',\n';
+  s += '  "pose": [\n' + D.pose.map(k => "    " + JSON.stringify(clean(k)).replace(/,"/g, ', "').replace(/":/g, '": ')).join(",\n") + "\n  ],\n";
+  s += '  "camera": [\n' + D.camera.map(k => "    " + JSON.stringify(clean(k)).replace(/,"/g, ', "').replace(/":/g, '": ')).join(",\n") + "\n  ],\n";
+  s += '  "fx": [\n' + D.fx.map(k => "    " + JSON.stringify(clean(k)).replace(/,"/g, ', "').replace(/":/g, '": ')).join(",\n") + "\n  ]\n}\n";
+  return s;
+}
+
+// ======================================================================== the game's own math (AcheronDreamFx.cs)
+const DEG = Math.PI / 180, ASPECT = 16 / 9, FEET = -0.62, SWORD = 2.0, E = 13;
+const SLOTS = [[0,0],[1.3,1.5],[1.0,-1.6],[2.6,0.2],[-1.0,2.4],[-0.7,-2.6]];
+const clamp01 = k => Math.max(0, Math.min(1, k));
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = k => { k = clamp01(k); return k * k * (3 - 2 * k); };
+const easeOut = k => { k = clamp01(k); return 1 - (1 - k) * (1 - k) * (1 - k); };
+function ease(k, e) {
+  k = clamp01(k);
+  switch (e) {
+    case "out": { const q = 1 - k; return 1 - q * q * q * q; }
+    case "in": return k * k * k;
+    case "linear": return k;
+    case "back": { const c1 = 1.70158, c3 = c1 + 1, q = k - 1; return 1 + c3 * q * q * q + c1 * q * q; }
+    case "hold": case "cut": return k >= 1 ? 1 : 0;
+    default: return k * k * (3 - 2 * k);
+  }
+}
+function track(keys, get, t) {
+  if (!keys.length) return 0;
+  if (t <= keys[0].t) return get(keys[0]);
+  for (let i = 1; i < keys.length; i++) if (t < keys[i].t) return lerp(get(keys[i - 1]), get(keys[i]), ease((t - keys[i - 1].t) / Math.max(1e-4, keys[i].t - keys[i - 1].t), keys[i].ease));
+  return get(keys[keys.length - 1]);
+}
+function poseAt(t) { const o = {}; for (const f of ["x","z","ox","lift","lean","crouch","blade","reverse","yaw","hx","hy","hz"]) o[f] = track(D.pose, k => k[f] || 0, t); o.back = track(D.pose, k => k.back || 0, t) > 0.5 ? 1 : 0; if (!D.pose.some(k => k.crouch != null)) o.crouch = 1; return o; }
+function camAt(t) {
+  const c = D.camera; if (!c.length) return { pos: [-2.7,0.5,-2.2], look: [6,1.05,1], fov: 40, holeX: 0.8, holeSize: 22 };
+  let a = c[0], b = c[0], k = 0;
+  if (t > c[0].t) { a = b = c[c.length - 1]; for (let i = 1; i < c.length; i++) if (t < c[i].t) { a = c[i - 1]; b = c[i]; k = ease((t - a.t) / Math.max(1e-4, b.t - a.t), b.ease); break; } }
+  return { pos: [0,1,2].map(i => lerp(a.pos[i], b.pos[i], k)), look: [0,1,2].map(i => lerp(a.look[i], b.look[i], k)), fov: lerp(a.fov, b.fov, k), holeX: lerp(a.holeX, b.holeX, k), holeSize: lerp(a.holeSize, b.holeSize, k) };
+}
+const v3 = { add: (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]], sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]], mul: (a, s) => [a[0]*s, a[1]*s, a[2]*s],
+  dot: (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2], cross: (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]],
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; } };
+function setCam(c, shake) {
+  let pos = c.pos.slice();
+  if (shake > 0.01) { const k = shake * 0.06, t = T; pos = v3.add(pos, [Math.sin(t*71)*k, Math.sin(t*83+1)*k, Math.sin(t*59+2)*k]); }
+  const F = v3.norm(v3.sub(c.look, pos)), R = v3.norm(v3.cross([0,1,0], F)), U = v3.cross(F, R), tanH = Math.tan(c.fov * 0.5 * DEG);
+  let ff = [F[0], 0, F[2]]; const cosP = Math.hypot(ff[0], ff[2]); ff = v3.mul(ff, 1 / Math.max(cosP, 1e-4));
+  const bhDir = v3.norm(v3.add(ff, v3.mul(R, (c.holeX - 0.5) * 2 * cosP * tanH * ASPECT)));
+  return { pos, F, R, U, tanH, ff, bhDir, bhTan: Math.tan(c.holeSize * DEG), flip: R[0] >= 0 ? 1 : -1 };
+}
+function screen01(C, P) { const d = v3.sub(P, C.pos), z = Math.max(v3.dot(d, C.F), 0.12); return [0.5 + v3.dot(d, C.R) / (z * C.tanH * ASPECT) * 0.5, 0.5 + v3.dot(d, C.U) / (z * C.tanH) * 0.5]; }
+function rot(q, p, deg) { const r = deg * DEG, c = Math.cos(r), s = Math.sin(r), dx = q[0]-p[0], dy = q[1]-p[1]; return [p[0] + dx*c - dy*s, p[1] + dx*s + dy*c]; }
+function polar(deg, r) { return [Math.cos(deg * DEG) * r, Math.sin(deg * DEG) * r]; }
+function handOf(p) { const sh = rot([0.16, 0.2 + (p.crouch - 1) * 0.6], [0, FEET], -p.lean * 0.8); return [p.ox + sh[0] + (p.hx || 0), -FEET + p.lift + sh[1] + (p.hy || 0)]; }
+// the blade in the game is a 3D model; here it is drawn flat, shortened by how far it leaves the card (yaw)
+function bpolar(p, r) { return polar(p.blade, r * Math.cos((p.yaw || 0) * Math.PI / 180)); }
+function gripOf(p) { const h = handOf(p), d = bpolar(p, lerp(0.3, -0.02, clamp01(p.reverse || 0))); return [h[0] + d[0], h[1] + d[1]]; }
+function place(C, p, q) { return v3.add(v3.add([p.x, 0, p.z], v3.mul(C.R, C.flip * q[0])), [0, q[1], 0]); }
+const foeCentre = () => [E, 0, 0];
+
+// ======================================================================== the camera view
+const cv = $("view"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
+const px = s => [s[0] * W, (1 - s[1]) * H];
+let starsCache = null;
+function drawView() {
+  const t = T, p = poseAt(t), cam = camAt(t);
+  let red = 0, white = 0, shake = 0;
+  for (const f of D.fx) { if (t < f.t) continue; const a = t - f.t;
+    if (f.type === "redFlash") red = Math.max(red, f.amount - a * 2.2);
+    if (f.type === "whiteFlash") white = Math.max(white, f.amount - a * 4.5);
+    if (f.type === "shake") shake = Math.max(shake, f.amount - a * 3.5);
+    if (f.type === "strike") shake = Math.max(shake, (f.big ? 1.2 : 0.5) - a * 3.5); }
+  const C = setCam(cam, shake);
+  // sky
+  g.fillStyle = "#020203"; g.fillRect(0, 0, W, H);
+  if (!starsCache) { starsCache = []; let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 90; i++) starsCache.push([rnd(), rnd(), rnd()]); }
+  g.fillStyle = "#777"; for (const s of starsCache) g.fillRect(s[0] * W, s[1] * H * 0.6, 2, 2);
+  // horizon and the hole
+  const hz = px(screen01(C, v3.add(C.pos, v3.mul(C.ff, 1000))))[1];
+  const hc = px(screen01(C, v3.add(C.pos, v3.mul(C.bhDir, 1000)))), hr = C.bhTan * 0.5 / C.tanH * H;
+  g.save(); g.beginPath(); g.rect(0, 0, W, Math.max(0, hz)); g.clip();
+  const halo = g.createRadialGradient(hc[0], hc[1], hr * 0.95, hc[0], hc[1], hr * 1.35); halo.addColorStop(0, "rgba(255,255,255,0.35)"); halo.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = halo; g.beginPath(); g.arc(hc[0], hc[1], hr * 1.35, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#000"; g.beginPath(); g.arc(hc[0], hc[1], hr, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#fff"; g.lineWidth = Math.max(2, hr * 0.04); g.beginPath(); g.arc(hc[0], hc[1], hr, 0, Math.PI * 2); g.stroke();
+  g.restore();
+  // the sea
+  const sea = g.createLinearGradient(0, hz, 0, H); sea.addColorStop(0, "#2a2a2e"); sea.addColorStop(1, "#0c0c0e");
+  g.fillStyle = sea; g.fillRect(0, hz, W, H - hz);
+  g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = 2; g.beginPath();
+  for (let a = 0; a <= 60; a++) { const th = Math.PI * (a / 60), x = hc[0] + Math.cos(th) * hr + Math.sin(a * 1.7 + T * 3) * 4, y = hz + Math.sin(th) * hr * 0.35; a ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  g.strokeStyle = "rgba(255,255,255,0.25)"; g.beginPath(); g.moveTo(0, hz); g.lineTo(W, hz); g.stroke();
+  // the foes (cards turned to the camera)
+  const struck = D.fx.some(f => f.type === "strike" && t >= f.t && t - f.t < 0.5);
+  SLOTS.map(s => [E + s[0], 0, s[1]]).sort((a, b) => v3.dot(v3.sub(b, C.pos), C.F) - v3.dot(v3.sub(a, C.pos), C.F)).forEach(f => {
+    if (v3.dot(v3.sub(f, C.pos), C.F) < 0.3) return;
+    const q = [[-0.42, 0], [0.42, 0], [0.32, 1.5], [-0.32, 1.5]].map(o => px(screen01(C, v3.add(v3.add(f, v3.mul(C.R, o[0])), [0, o[1], 0]))));
+    g.fillStyle = struck ? "#a8343e" : "#55555c"; g.beginPath(); q.forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.closePath(); g.fill();
+    const hd = px(screen01(C, v3.add(f, [0, 1.65, 0]))), rr = Math.abs(q[2][0] - q[3][0]) * 0.42;
+    g.beginPath(); g.arc(hd[0], hd[1], rr, 0, Math.PI * 2); g.fill();
+  });
+  // the effects behind her: lines, flare, burst, arc
+  drawFx(C, p, t);
+  // her
+  drawHer(C, p, t);
+  // the blade's own trail over her
+  drawBladeTrail(C, t);
+  // flashes
+  if (red > 0) { g.fillStyle = "rgba(200,10,30," + Math.min(0.6, red * 0.5) + ")"; g.fillRect(0, 0, W, H); }
+  if (white > 0) { g.fillStyle = "rgba(255,250,245," + Math.min(0.8, white * 0.6) + ")"; g.fillRect(0, 0, W, H); }
+  // strike marks
+  for (const f of D.fx) if (f.type === "strike" && t >= f.t && t - f.t < 0.35) {
+    const c = px(screen01(C, v3.add(foeCentre(), [0, 2.4, 0])));
+    g.fillStyle = "#7fc4d8"; g.font = "bold 26px Malgun Gothic, sans-serif"; g.textAlign = "center"; g.fillText(f.big ? "큰 타격!" : "타격!", c[0], c[1]);
+  }
+}
+function drawHer(C, p, t) {
+  const P = q => px(screen01(C, place(C, p, q)));
+  const c = p.crouch, L = -p.lean * 0.8, up = q => rot(q, [0, FEET + 0.62], L);     // the body above her feet leans like her hands do
+  const feet = [p.ox, p.lift], hip = [p.ox, p.lift + 0.62 * c];
+  const sh = up([p.ox + 0.02, p.lift + 1.07 * c]), head = up([p.ox + 0.04, p.lift + 1.33 * c]);
+  // long hair down her back, coat
+  g.fillStyle = "#d9d6d2"; g.beginPath();
+  [up([p.ox - 0.1, p.lift + 1.45 * c]), up([p.ox - 0.42, p.lift + 0.95 * c]), [p.ox - 0.55, p.lift + 0.15], [p.ox - 0.25, p.lift + 0.1], up([p.ox - 0.05, p.lift + 1.0 * c])].map(P).forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.fill();
+  g.fillStyle = "#1d1a1c"; g.beginPath();
+  [up([p.ox - 0.2, p.lift + 1.05 * c]), up([p.ox + 0.2, p.lift + 1.05 * c]), [p.ox + 0.3, p.lift + 0.2], [p.ox - 0.34, p.lift + 0.12]].map(P).forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.fill();
+  g.strokeStyle = "#a01826"; g.lineWidth = 3; g.stroke();
+  // legs
+  g.strokeStyle = "#151315"; g.lineCap = "round"; g.lineWidth = Math.max(4, (P([0, 0.15])[1] - P([0, 0])[1]) * -0.5);
+  for (const dx of [-0.13, 0.13]) { const a = P([feet[0] + dx, feet[1]]), b = P(hip); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+  // head
+  const hc = P(head), hr = Math.abs(P([0, 0.17])[1] - P([0, 0])[1]);
+  g.fillStyle = p.back ? "#d9d6d2" : "#e9e5e0"; g.beginPath(); g.arc(hc[0], hc[1], hr, 0, Math.PI * 2); g.fill(); if (!p.back) { g.fillStyle = "#a01826"; g.beginPath(); g.arc(hc[0] + hr * 0.45, hc[1], hr * 0.18, 0, Math.PI * 2); g.fill(); }
+  // arm and blade
+  const hand = handOf(p), grip = gripOf(p), tip = [grip[0] + bpolar(p, SWORD * 0.98)[0], grip[1] + bpolar(p, SWORD * 0.98)[1]], tail = [grip[0] - bpolar(p, 0.28)[0], grip[1] - bpolar(p, 0.28)[1]];
+  const s0 = P(sh), h0 = P(hand); g.strokeStyle = "#e9e5e0"; g.lineWidth = 5; g.beginPath(); g.moveTo(s0[0], s0[1]); g.lineTo(h0[0], h0[1]); g.stroke();
+  const a = P(tail), b = P(grip), e = P(tip);
+  g.strokeStyle = "#2b2f3a"; g.lineWidth = 6; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  g.strokeStyle = "#c8102a"; g.lineWidth = 5; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(e[0], e[1]); g.stroke();
+  g.strokeStyle = "rgba(255,235,230,0.85)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(e[0], e[1]); g.stroke();
+  g.lineCap = "butt";
+}
+function drawBladeTrail(C, t) {
+  for (const f of D.fx) {
+    if (f.type !== "bladeTrail" || t <= f.t || t >= f.t + f.life) continue;
+    const ag = t - f.t, lk = f.life / 0.41, t1 = Math.max(f.t + 0.01, f.end);
+    const head = clamp01(ag / (t1 - f.t)), fat = 1 - smooth((ag - 0.075 * lk) / (0.15 * lk)), ero = smooth((ag - 0.08 * lk) / (0.22 * lk)), a = 1 - smooth((ag - 0.30 * lk) / (0.1 * lk));
+    const N = 40, inner = [], outer = [], core = [];
+    for (let i = 0; i <= N; i++) {
+      const s = i / N; if (s > head) break;
+      const tau = lerp(f.t, t1, s), p = poseAt(tau), gr = gripOf(p);
+      const prof = Math.pow(s / Math.max(head, 1e-3), 0.9) * Math.pow(clamp01((1 - s / Math.max(head, 1e-3)) * 6), 0.5);
+      const ro = SWORD * (1 + f.bulge * Math.sin(Math.PI * s)), ri = SWORD * f.inner, wide = lerp(0.05, 0.9, fat) * prof * (1 - ero * 0.7);
+      const rIn = ro - (ro - ri) * Math.min(1, wide / 0.93);
+      const ob = bpolar(p, ro), ib = bpolar(p, rIn);
+      outer.push(px(screen01(C, place(C, p, [gr[0] + ob[0], gr[1] + ob[1]]))));
+      inner.push(px(screen01(C, place(C, p, [gr[0] + ib[0], gr[1] + ib[1]]))));
+    }
+    if (outer.length < 2) continue;
+    g.globalAlpha = a;
+    g.fillStyle = "#d8102a"; g.beginPath(); outer.forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); for (let i = inner.length - 1; i >= 0; i--) g.lineTo(inner[i][0], inner[i][1]); g.closePath(); g.fill();
+    g.strokeStyle = "#5a0010"; g.lineWidth = 2; g.beginPath(); inner.forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.stroke();
+    g.strokeStyle = "#fff2ec"; g.lineWidth = 3; g.beginPath(); outer.forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.stroke();
+    g.globalAlpha = 1;
+  }
+}
+function drawFx(C, p, t) {
+  const fc = v3.add(foeCentre(), [0, 0.8, 0]), cs = screen01(C, fc), cpx = px(cs);
+  for (const f of D.fx) {
+    if (t < f.t) continue;
+    const age = t - f.t;
+    if (f.type === "lines" && age < f.life + 0.03 * f.count) {
+      const hs = screen01(C, v3.add([p.x, 0, p.z], v3.add(v3.mul(C.R, C.flip * 0.6), [0, 1.0, 0])));
+      const dx = (cs[0] - hs[0]) * ASPECT, dy = cs[1] - hs[1], base = Math.atan2(dy, dx) / DEG, dist = Math.hypot(dx, dy);
+      for (let j = 0; j < f.count; j++) {
+        const ag = age - 0.025 * j; if (ag <= 0 || ag >= f.life) continue;
+        const ang = (base + f.tilt + f.spread * (j - (f.count - 1) * 0.5)) * DEG, d = [Math.cos(ang), Math.sin(ang)];
+        const head = easeOut(ag / 0.08), tail = 0.9 * smooth((ag - f.life * 0.42) / (f.life * 0.58)), a = 1 - smooth((ag - f.life * 0.78) / (f.life * 0.22));
+        const L0 = -Math.min(f.back * dist, 1.5), L1 = 1.7, from = lerp(L0, L1, tail), to = lerp(L0, L1, head);
+        const P = l => [cpx[0] + d[0] * l * H, cpx[1] - d[1] * l * H];
+        const sc = f.scale * (j === 0 ? 1.1 : 0.8);
+        for (const [w, col, off] of [[7 * sc, "rgba(232,30,50," + a + ")", 0], [3 * sc, "rgba(232,30,50," + a * 0.9 + ")", 10 * sc], [2 * sc, "rgba(255,240,232," + a + ")", 0], [2 * sc, "rgba(232,30,50," + a * 0.8 + ")", -12 * sc]]) {
+          const a0 = P(from), a1 = P(to), n = [-d[1] * off, -d[0] * off];
+          g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(a0[0] + n[0], a0[1] + n[1]); g.lineTo(a1[0] + n[0], a1[1] + n[1]); g.stroke();
+        }
+      }
+    }
+    if ((f.type === "flare" || f.type === "burst") && age < f.life) {
+      const k = age / f.life, outK = easeOut(age / 0.07), back = smooth((k - 0.35) / 0.65), a = 1 - smooth((k - 0.7) / 0.3);
+      const at = f.type === "flare" ? px(screen01(C, v3.add(foeCentre(), [0, 0.25, 0]))) : cpx;
+      const S = f.size * H * 0.8, flat = f.type === "flare" ? f.flat : 1, axis = (f.type === "burst" ? f.axis : 0) * DEG;
+      g.save(); g.translate(at[0], at[1]); g.rotate(-axis); g.scale(1, flat); g.globalAlpha = a;
+      const halo = g.createRadialGradient(0, 0, 0, 0, 0, S); halo.addColorStop(0, "rgba(255,40,60,0.55)"); halo.addColorStop(1, "rgba(255,40,60,0)");
+      g.fillStyle = halo; g.beginPath(); g.ellipse(0, 0, S, S * 0.45, 0, 0, Math.PI * 2); g.fill();
+      for (let j = 0; j < 30; j++) {
+        const ang = ((j * 137.508) % 360) * DEG, along = Math.abs(Math.cos(ang)), len = S * outK * (1 - 0.8 * back) * (0.15 + 0.85 * Math.pow(along, 6) * (0.5 + 0.5 * ((j * 0.618) % 1)));
+        const w = S * 0.022 * (1 - 0.5 * back), dd = [Math.cos(ang), -Math.sin(ang)], nn = [-dd[1] * w, dd[0] * w];
+        g.fillStyle = "rgba(255,40,60,0.8)"; g.beginPath(); g.moveTo(nn[0] * 2.4, nn[1] * 2.4); g.lineTo(dd[0] * len * 1.25, dd[1] * len * 1.25); g.lineTo(-nn[0] * 2.4, -nn[1] * 2.4); g.fill();
+        g.fillStyle = "#fff8f2"; g.beginPath(); g.moveTo(nn[0], nn[1]); g.lineTo(dd[0] * len, dd[1] * len); g.lineTo(-nn[0], -nn[1]); g.fill();
+      }
+      if (f.type === "burst" && f.diamond && outK > 0.75) { const dk = S * 0.1 * (1 - 0.5 * back); g.fillStyle = "#f2c04a"; g.beginPath(); g.moveTo(0, -dk * 1.7); g.lineTo(dk, 0); g.lineTo(0, dk * 1.7); g.lineTo(-dk, 0); g.closePath(); g.fill(); g.fillStyle = "#b8101e"; g.scale(0.55, 0.55); g.fill(); }
+      g.restore(); g.globalAlpha = 1;
+    }
+    if (f.type === "arc" && age < f.life) drawArc(C, f, age, cs);
+  }
+}
+function drawArc(C, f, age, sf) {
+  const p0 = poseAt(f.t), gr = gripOf(p0), tip = [gr[0] + bpolar(p0, SWORD * (f.tip ?? 0.9))[0], gr[1] + bpolar(p0, SWORD * (f.tip ?? 0.9))[1]];
+  const s0 = screen01(C, place(C, p0, tip));
+  const p1 = [lerp(s0[0], sf[0], f.mid), (f.fromFoe ? sf[1] : lerp(s0[1], sf[1], f.mid)) + f.bend], p2 = [sf[0] + f.endX / ASPECT, sf[1] + f.endY];
+  const bez = s => { const q = 1 - s; return [s0[0]*q*q + p1[0]*2*q*s + p2[0]*s*s, s0[1]*q*q + p1[1]*2*q*s + p2[1]*s*s]; };
+  const n = f.twin ? 2 : 1, ak = f.life / 0.44;
+  for (let q = 0; q < n; q++) {
+    const ag = age - 0.03 * q; if (ag <= 0) continue;
+    const head = easeOut(ag / (0.07 * ak)), fat = 0.6 * (1 - smooth((ag - 0.04 * ak) / (0.16 * ak))), tail = 0.6 * smooth((ag - 0.12 * ak) / (0.24 * ak)), a = 1 - smooth((ag - 0.3 * ak) / (0.12 * ak));
+    const Wd = f.width * H * (q ? 0.6 : 1) * Math.max(0.06, lerp(0.05, 0.9, fat)) * 0.4, lift = q ? 0.09 : 0;
+    const N = 48, outer = [], inner = [];
+    for (let i = 0; i <= N; i++) {
+      const s = i / N; if (s < tail || s > head) continue;
+      const b = bez(s), b2 = bez(Math.min(1, s + 0.01)), b1 = bez(Math.max(0, s - 0.01));
+      const P = px([b[0], b[1] + lift]), tg = [(b2[0] - b1[0]) * W, -(b2[1] - b1[1]) * H], l = Math.hypot(tg[0], tg[1]) || 1;
+      let nr = [tg[1] / l, -tg[0] / l]; if (f.flip) nr = [-nr[0], -nr[1]];
+      const prof = Math.sin(Math.PI * clamp01((s - tail) / Math.max(1e-3, head - tail)));
+      outer.push([P[0] - nr[0] * Wd * 0.07, P[1] + nr[1] * Wd * 0.07]); inner.push([P[0] + nr[0] * Wd * 0.93 * prof, P[1] - nr[1] * Wd * 0.93 * prof]);
+    }
+    if (outer.length < 2) continue;
+    g.globalAlpha = a; g.fillStyle = "#d8102a"; g.beginPath(); outer.forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); for (let i = inner.length - 1; i >= 0; i--) g.lineTo(inner[i][0], inner[i][1]); g.closePath(); g.fill();
+    g.strokeStyle = "#fff2ec"; g.lineWidth = 2.5; g.beginPath(); outer.forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.stroke(); g.globalAlpha = 1;
+  }
+}
+
+// ======================================================================== the stage from above
+const tc = $("top"), tg2 = tc.getContext("2d"), TW = tc.width, TH = tc.height;
+const VIEW = { x0: -8, x1: 21, z0: -9 };
+const tScale = () => TW / (VIEW.x1 - VIEW.x0);
+const toTop = (x, z) => [(x - VIEW.x0) * tScale(), TH - (z - VIEW.z0) * tScale()];
+const fromTop = (u, v) => [u / tScale() + VIEW.x0, (TH - v) / tScale() + VIEW.z0];
+function drawTop() {
+  const p = poseAt(T), cam = camAt(T), C = setCam(cam, 0);
+  tg2.fillStyle = "#0b0b0d"; tg2.fillRect(0, 0, TW, TH);
+  tg2.strokeStyle = "#1c1c22"; tg2.lineWidth = 1;
+  for (let x = Math.ceil(VIEW.x0); x <= VIEW.x1; x++) { const a = toTop(x, -50), b = toTop(x, 50); tg2.beginPath(); tg2.moveTo(a[0], a[1]); tg2.lineTo(b[0], b[1]); tg2.stroke(); }
+  for (let z = -20; z <= 20; z++) { const a = toTop(-50, z), b = toTop(50, z); tg2.beginPath(); tg2.moveTo(a[0], a[1]); tg2.lineTo(b[0], b[1]); tg2.stroke(); }
+  tg2.fillStyle = "#555"; tg2.font = "11px Malgun Gothic, sans-serif"; tg2.fillText("x →", TW - 30, TH - 6); tg2.fillText("z ↑", 4, 14);
+  // the camera's frustum
+  const cp = toTop(cam.pos[0], cam.pos[2]), half = Math.atan(C.tanH * ASPECT);
+  const fdir = Math.atan2(C.F[2], C.F[0]);
+  tg2.fillStyle = "rgba(127,196,216,0.08)"; tg2.strokeStyle = "rgba(127,196,216,0.5)"; tg2.beginPath(); tg2.moveTo(cp[0], cp[1]);
+  for (const s of [-1, 1]) { const a = fdir + s * half, e = toTop(cam.pos[0] + Math.cos(a) * 40, cam.pos[2] + Math.sin(a) * 40); tg2.lineTo(e[0], e[1]); }
+  tg2.closePath(); tg2.fill(); tg2.stroke();
+  // the black hole's direction
+  const bh = toTop(cam.pos[0] + C.bhDir[0] * 60, cam.pos[2] + C.bhDir[2] * 60); tg2.strokeStyle = "rgba(255,255,255,0.25)"; tg2.setLineDash([4, 4]); tg2.beginPath(); tg2.moveTo(cp[0], cp[1]); tg2.lineTo(bh[0], bh[1]); tg2.stroke(); tg2.setLineDash([]);
+  // foes
+  tg2.fillStyle = "#8a8a92"; for (const s of SLOTS) { const q = toTop(E + s[0], s[1]); tg2.beginPath(); tg2.arc(q[0], q[1], 5, 0, Math.PI * 2); tg2.fill(); }
+  const f0 = toTop(E, 0); tg2.strokeStyle = "#e8283c"; tg2.beginPath(); tg2.arc(f0[0], f0[1], 9, 0, Math.PI * 2); tg2.stroke(); tg2.fillStyle = "#e8283c"; tg2.fillText("대상", f0[0] + 11, f0[1] - 8);
+  // her path and her
+  tg2.strokeStyle = "rgba(243,235,224,0.35)"; tg2.beginPath(); for (let i = 0; i <= 60; i++) { const pp = poseAt(D.length * i / 60), q = toTop(pp.x, pp.z); i ? tg2.lineTo(q[0], q[1]) : tg2.moveTo(q[0], q[1]); } tg2.stroke();
+  const hq = toTop(p.x, p.z); tg2.fillStyle = "#f3ebe0"; tg2.beginPath(); tg2.arc(hq[0], hq[1], 7, 0, Math.PI * 2); tg2.fill(); tg2.fillText("그녀", hq[0] + 9, hq[1] + 14);
+  // the camera and where it looks
+  const lp = toTop(cam.look[0], cam.look[2]);
+  tg2.strokeStyle = "#ff8a7a"; tg2.beginPath(); tg2.moveTo(cp[0], cp[1]); tg2.lineTo(lp[0], lp[1]); tg2.stroke();
+  tg2.fillStyle = "#ff8a7a"; tg2.beginPath(); tg2.arc(lp[0], lp[1], 5, 0, Math.PI * 2); tg2.fill();
+  tg2.fillStyle = "#7fc4d8"; tg2.fillRect(cp[0] - 6, cp[1] - 6, 12, 12); tg2.fillText("카메라 (높이 " + cam.pos[1].toFixed(2) + ")", cp[0] + 9, cp[1] + 4);
+  // the selected key's place
+  if (sel && sel.kind === "pose") { const k = D.pose[sel.i], q = toTop(k.x, k.z); tg2.strokeStyle = "#f3ebe0"; tg2.lineWidth = 2; tg2.beginPath(); tg2.arc(q[0], q[1], 11, 0, Math.PI * 2); tg2.stroke(); tg2.lineWidth = 1; }
+  if (sel && sel.kind === "cam") { const k = D.camera[sel.i], q = toTop(k.pos[0], k.pos[2]), l = toTop(k.look[0], k.look[2]); tg2.strokeStyle = "#7fc4d8"; tg2.lineWidth = 2; tg2.strokeRect(q[0] - 10, q[1] - 10, 20, 20); tg2.strokeStyle = "#ff8a7a"; tg2.beginPath(); tg2.arc(l[0], l[1], 9, 0, Math.PI * 2); tg2.stroke(); tg2.lineWidth = 1; }
+}
+let topDrag = null;
+tc.addEventListener("mousedown", e => {
+  const r = tc.getBoundingClientRect(), u = (e.clientX - r.left) * TW / r.width, v = (e.clientY - r.top) * TH / r.height;
+  if (!sel || sel.kind === "fx") return;
+  if (sel.kind === "pose") { pushUndo(); topDrag = "her"; }
+  else { const k = D.camera[sel.i], q = toTop(k.pos[0], k.pos[2]), l = toTop(k.look[0], k.look[2]); pushUndo(); topDrag = Math.hypot(u - q[0], v - q[1]) < Math.hypot(u - l[0], v - l[1]) ? "cam" : "look"; }
+  topMove(u, v);
+});
+window.addEventListener("mousemove", e => { if (!topDrag) return; const r = tc.getBoundingClientRect(); topMove((e.clientX - r.left) * TW / r.width, (e.clientY - r.top) * TH / r.height); });
+window.addEventListener("mouseup", () => { if (topDrag) { topDrag = null; changed(true); } if (tlDrag) { tlDrag = null; changed(true); } });
+function topMove(u, v) {
+  const w = fromTop(u, v).map(n => Math.round(n * 20) / 20);
+  if (topDrag === "her") { const k = D.pose[sel.i]; k.x = w[0]; k.z = w[1]; }
+  else if (topDrag === "cam") { const k = D.camera[sel.i]; k.pos[0] = w[0]; k.pos[2] = w[1]; }
+  else if (topDrag === "look") { const k = D.camera[sel.i]; k.look[0] = w[0]; k.look[2] = w[1]; }
+  changed(false); inspectorValues();
+}
+
+// ======================================================================== the timeline
+const tl = $("tl"), tg = tl.getContext("2d");
+const LANES = [["pose", "포즈", 44], ["cam", "카메라", 80], ["fx", "효과", 116]];
+const TL = { x0: 70, x1: () => tl.width - 14 };
+const tToX = t => TL.x0 + (TL.x1() - TL.x0) * t / Math.max(0.01, D.length);
+const xToT = x => Math.max(0, Math.min(D.length, (x - TL.x0) / (TL.x1() - TL.x0) * D.length));
+function fxRows() { const rows = []; D.fx.forEach((f, i) => { let r = 0; const x = tToX(f.t); while (rows.some(o => o.r === r && Math.abs(o.x - x) < 64)) r++; rows.push({ i, r, x }); }); return rows; }
+function drawTimeline() {
+  const r = tl.getBoundingClientRect(); if (tl.width !== Math.round(r.width)) tl.width = Math.round(r.width);
+  tg.fillStyle = "#17171b"; tg.fillRect(0, 0, tl.width, tl.height);
+  // ruler
+  tg.fillStyle = "#9a958f"; tg.font = "11px Malgun Gothic, sans-serif"; tg.textAlign = "center";
+  const step = D.length > 3 ? 0.5 : D.length > 1.5 ? 0.1 : 0.05;
+  for (let t = 0; t <= D.length + 1e-6; t += step) { const x = tToX(t); tg.fillRect(x, 18, 1, 6); if (Math.round(t / step) % (step === 0.05 ? 2 : 1) === 0) tg.fillText(t.toFixed(2), x, 13); }
+  tg.textAlign = "left";
+  for (const [k, label, y] of LANES) { tg.fillStyle = "#222228"; tg.fillRect(TL.x0, y - 12, TL.x1() - TL.x0, k === "fx" ? 70 : 24); tg.fillStyle = "#9a958f"; tg.fillText(label, 10, y + 4); }
+  // pose keys
+  D.pose.forEach((k, i) => { const x = tToX(k.t); const on = sel && sel.kind === "pose" && sel.i === i; tg.fillStyle = on ? "#fff" : "#f3ebe0"; diamond(x, 44, on ? 8 : 6); });
+  D.camera.forEach((k, i) => { const x = tToX(k.t); const on = sel && sel.kind === "cam" && sel.i === i; tg.fillStyle = on ? "#c6f0ff" : "#7fc4d8"; tg.fillRect(x - (on ? 7 : 5), 80 - (on ? 7 : 5), on ? 14 : 10, on ? 14 : 10); });
+  for (const o of fxRows()) {
+    const f = D.fx[o.i], def = FX[f.type] || { label: f.type, color: "#888", dur: () => 0.05 }, x = o.x, y = 108 + o.r * 15, on = sel && sel.kind === "fx" && sel.i === o.i;
+    const w = Math.max(4, tToX(f.t + def.dur(f)) - x);
+    tg.fillStyle = def.color; tg.globalAlpha = on ? 1 : 0.75; tg.fillRect(x, y - 5, w, 10); tg.globalAlpha = 1;
+    if (on) { tg.strokeStyle = "#fff"; tg.strokeRect(x - 1, y - 6, w + 2, 12); }
+    tg.fillStyle = "#e6e3df"; tg.fillText(shortName(f.type), x + 3, y + 4);
+  }
+  // playhead
+  const px0 = tToX(T); tg.fillStyle = "#e8283c"; tg.fillRect(px0 - 1, 16, 2, tl.height - 16); tg.beginPath(); tg.moveTo(px0 - 6, 16); tg.lineTo(px0 + 6, 16); tg.lineTo(px0, 24); tg.fill();
+}
+function shortName(t) { return { bladeTrail: "칼 궤적", arc: "날아가는 참격", lines: "직선 다발", flare: "착지 섬광", burst: "가시 섬광", strike: "타격", redFlash: "붉은 화면", whiteFlash: "흰 화면", shake: "흔들림" }[t] || t; }
+function diamond(x, y, s) { tg.beginPath(); tg.moveTo(x, y - s); tg.lineTo(x + s, y); tg.lineTo(x, y + s); tg.lineTo(x - s, y); tg.closePath(); tg.fill(); }
+function hitTest(u, v) {
+  if (Math.abs(v - 44) < 12) { for (let i = D.pose.length - 1; i >= 0; i--) if (Math.abs(tToX(D.pose[i].t) - u) < 8) return { kind: "pose", i }; return { lane: "pose" }; }
+  if (Math.abs(v - 80) < 12) { for (let i = D.camera.length - 1; i >= 0; i--) if (Math.abs(tToX(D.camera[i].t) - u) < 8) return { kind: "cam", i }; return { lane: "cam" }; }
+  if (v > 100) { for (const o of fxRows()) { const y = 108 + o.r * 15; if (Math.abs(v - y) < 7 && u > o.x - 4 && u < o.x + 62) return { kind: "fx", i: o.i }; } return { lane: "fx" }; }
+  return null;
+}
+let tlDrag = null;
+tl.addEventListener("mousedown", e => {
+  const r = tl.getBoundingClientRect(), u = (e.clientX - r.left) * tl.width / r.width, v = (e.clientY - r.top) * tl.height / r.height;
+  const h = hitTest(u, v);
+  if (h && h.kind) { select(h.kind, h.i); pushUndo(); tlDrag = { off: u - tToX(item().t) }; }
+  else { T = xToT(u); playing = false; updatePlay(); tlDrag = { scrub: true }; }
+});
+tl.addEventListener("mousemove", e => {
+  if (!tlDrag) return; const r = tl.getBoundingClientRect(), u = (e.clientX - r.left) * tl.width / r.width;
+  if (tlDrag.scrub) { T = xToT(u); return; }
+  const k = item(), t0 = k.t; k.t = Math.round(xToT(u - tlDrag.off) / 0.005) * 0.005;
+  if (k.type === "bladeTrail") k.end = Math.max(k.t + 0.01, k.end + (k.t - t0));
+  T = k.t; changed(false); inspectorValues();
+});
+tl.addEventListener("dblclick", e => {
+  const r = tl.getBoundingClientRect(), u = (e.clientX - r.left) * tl.width / r.width, v = (e.clientY - r.top) * tl.height / r.height;
+  const h = hitTest(u, v); if (!h || h.kind) return; T = xToT(u);
+  if (h.lane === "pose") addPose(); else if (h.lane === "cam") addCam(); else addFx($("fxType").value);
+});
+
+// ======================================================================== selection and the inspector
+function item() { return !sel ? null : sel.kind === "pose" ? D.pose[sel.i] : sel.kind === "cam" ? D.camera[sel.i] : D.fx[sel.i]; }
+function select(kind, i) { sel = { kind, i }; sel.obj = item(); inspector(); }
+function fieldsOf(k) { return sel.kind === "pose" ? POSE_FIELDS : sel.kind === "cam" ? CAM_FIELDS : (FX[k.type] ? FX[k.type].fields : [["t","시간",0,8,0.005]]); }
+function getF(k, name) { const m = /^(pos|look)(\d)$/.exec(name); return m ? k[m[1]][+m[2]] : k[name]; }
+function setF(k, name, v) { const m = /^(pos|look)(\d)$/.exec(name); if (m) k[m[1]][+m[2]] = v; else k[name] = v; }
+function inspector() {
+  const box = $("ins"); box.innerHTML = "";
+  const k = item(); if (!k) { $("insTitle").textContent = "선택한 키"; box.innerHTML = '<div class="hint">타임라인에서 키를 고르세요.</div>'; return; }
+  $("insTitle").textContent = sel.kind === "pose" ? "포즈 키 — 그녀의 위치·자세·칼" : sel.kind === "cam" ? "카메라 키 — 구도" : "효과 — " + (FX[k.type] ? FX[k.type].label : k.type);
+  if (sel.kind === "fx") {
+    const row = document.createElement("div"); row.className = "row";
+    const s = document.createElement("select"); for (const t in FX) { const o = document.createElement("option"); o.value = t; o.textContent = FX[t].label; if (t === k.type) o.selected = true; s.appendChild(o); }
+    s.onchange = () => { pushUndo(); const nk = Object.assign({ type: s.value, t: k.t }, clone(FX_DEFAULT[s.value])); if (s.value === "bladeTrail") nk.end = k.t + 0.065; D.fx[sel.i] = nk; sel.obj = nk; changed(true); };
+    row.appendChild(document.createTextNode("종류 ")); row.appendChild(s); box.appendChild(row);
+  }
+  for (const fd of fieldsOf(k)) {
+    const [name, label] = fd, div = document.createElement("div");
+    if (fd[2] === "bool") {
+      div.className = "field chk"; div.innerHTML = '<label>' + label + '</label>';
+      const c = document.createElement("input"); c.type = "checkbox"; c.checked = !!k[name]; c.dataset.f = name;
+      c.onchange = () => { pushUndo(); k[name] = c.checked; changed(false); }; div.appendChild(c);
+    } else {
+      div.className = "field"; div.innerHTML = '<label>' + label + '</label>';
+      const rg = document.createElement("input"); rg.type = "range"; rg.min = fd[2]; rg.max = fd[3]; rg.step = fd[4]; rg.value = getF(k, name); rg.dataset.f = name;
+      const nb = document.createElement("input"); nb.type = "number"; nb.step = fd[4]; nb.value = round(getF(k, name)); nb.dataset.f = name;
+      let pushed = false;
+      const apply = v => { if (!pushed) { pushUndo(); pushed = true; } if (isNaN(v)) return; setF(k, name, v); if (name === "t") T = v; changed(false); rg.value = v; nb.value = round(v); };
+      rg.oninput = () => apply(parseFloat(rg.value)); nb.oninput = () => apply(parseFloat(nb.value));
+      rg.onchange = nb.onchange = () => { pushed = false; changed(true); };
+      div.appendChild(rg); div.appendChild(nb);
+    }
+    box.appendChild(div);
+  }
+  if (sel.kind !== "fx") {
+    const div = document.createElement("div"); div.className = "field chk"; div.innerHTML = "<label>이 키로 가는 방식</label>";
+    const s = document.createElement("select"); for (const [v, l] of EASES) { const o = document.createElement("option"); o.value = v; o.textContent = l; if ((k.ease || "smooth") === v) o.selected = true; s.appendChild(o); }
+    s.onchange = () => { pushUndo(); k.ease = s.value; changed(false); }; div.appendChild(s); box.appendChild(div);
+  }
+  const row = document.createElement("div"); row.className = "row";
+  const b1 = document.createElement("button"); b1.textContent = "재생 위치로 시간 맞추기"; b1.onclick = () => { pushUndo(); const d = T - k.t; k.t = round(T); if (k.type === "bladeTrail") k.end += d; changed(true); };
+  const b2 = document.createElement("button"); b2.textContent = sel.kind === "fx" ? "복제" : "현재 모습으로 채우기";
+  b2.onclick = () => { pushUndo(); if (sel.kind === "fx") { const c = clone(k); c.t = round(k.t + 0.05); if (c.type === "bladeTrail") c.end += 0.05; D.fx.push(c); sel = { kind: "fx", obj: c }; } else if (sel.kind === "pose") { Object.assign(k, roundAll(poseAt(T))); } else { const c = camAt(T); Object.assign(k, { pos: c.pos.map(round), look: c.look.map(round), fov: round(c.fov), holeX: round(c.holeX), holeSize: round(c.holeSize) }); } changed(true); };
+  const b3 = document.createElement("button"); b3.textContent = "삭제"; b3.onclick = delSel;
+  row.appendChild(b1); row.appendChild(b2); row.appendChild(b3); box.appendChild(row);
+  if (sel.kind === "cam") box.insertAdjacentHTML("beforeend", '<div class="hint">컷(뚝 끊기는 장면 전환)은 다음 키의 방식을 "유지 후 뚝 바뀜(컷)"으로 두면 돼요.</div>');
+  if (sel.kind === "pose") box.insertAdjacentHTML("beforeend", '<div class="hint">칼 각도: 0 = 대상 쪽 수평, 90 = 위, −90 = 아래, ±180 = 뒤.</div>');
+}
+function inspectorValues() { const k = item(); if (!k) return; for (const el of $("ins").querySelectorAll("input[data-f]")) { const v = getF(k, el.dataset.f); if (el.type === "checkbox") el.checked = !!v; else if (el !== document.activeElement) el.value = el.type === "number" ? round(v) : v; } }
+const round = n => Math.round(n * 1000) / 1000;
+const roundAll = o => { const c = {}; for (const k in o) c[k] = round(o[k]); return c; };
+function delSel() { if (!sel) return; pushUndo(); const list = sel.kind === "pose" ? D.pose : sel.kind === "cam" ? D.camera : D.fx; if (sel.kind !== "fx" && list.length <= 1) { msg("키가 하나는 있어야 해요."); return; } list.splice(sel.i, 1); sel = null; changed(true); }
+function addPose() { pushUndo(); const k = Object.assign({ t: round(T) }, roundAll(poseAt(T)), { ease: "smooth" }); k.t = round(T); D.pose.push(k); sel = { kind: "pose", obj: k }; changed(true); }
+function addCam() { pushUndo(); const c = camAt(T); const k = { t: round(T), pos: c.pos.map(round), look: c.look.map(round), fov: round(c.fov), holeX: round(c.holeX), holeSize: round(c.holeSize), ease: "smooth" }; D.camera.push(k); sel = { kind: "cam", obj: k }; changed(true); }
+function addFx(type) { pushUndo(); const k = Object.assign({ type, t: round(T) }, clone(FX_DEFAULT[type])); if (type === "bladeTrail") k.end = round(T + 0.065); D.fx.push(k); sel = { kind: "fx", obj: k }; changed(true); }
+
+// ======================================================================== buttons, keys, file
+for (const t in FX) { const o = document.createElement("option"); o.value = t; o.textContent = FX[t].label; $("fxType").appendChild(o); }
+$("addPose").onclick = addPose; $("addCam").onclick = addCam; $("addFx").onclick = () => addFx($("fxType").value);
+function updatePlay() { $("play").textContent = playing ? "⏸ 정지" : "▶ 재생"; }
+$("play").onclick = () => { if (!playing && T >= D.length - 1e-4) T = 0; playing = !playing; updatePlay(); };
+$("rew").onclick = () => { T = 0; };
+$("stepB").onclick = () => { playing = false; updatePlay(); T = Math.max(0, T - 1 / 60); };
+$("stepF").onclick = () => { playing = false; updatePlay(); T = Math.min(D.length, T + 1 / 60); };
+$("len").value = D.length; $("len").onchange = () => { const v = parseFloat($("len").value); if (v >= 0.2 && v <= 8) { pushUndo(); D.length = v; changed(false); } };
+$("undo").onclick = undo;
+function undo() { const s = undoStack.pop(); if (!s) { msg("더 되돌릴 것이 없어요."); return; } D = JSON.parse(s); sel = null; $("len").value = D.length; changed(true); }
+function msg(s) { $("msg").textContent = s; clearTimeout(msg.t); msg.t = setTimeout(() => $("msg").textContent = "", 4000); }
+$("save").onclick = () => { const b = new Blob([toJson()], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "first_attack.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); msg("저장했어요. 모드 폴더/Direction/ 에 덮어쓰세요."); };
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(toJson()); msg("복사했어요."); } catch (e) { $("json").select(); document.execCommand("copy"); msg("복사했어요."); } };
+$("open").onclick = () => $("file").click();
+$("file").onchange = () => { const f = $("file").files[0]; if (!f) return; f.text().then(s => applyText(s)); $("file").value = ""; };
+$("apply").onclick = () => applyText($("json").value);
+$("reset").onclick = () => { if (!confirm("기본 뼈대 연출로 되돌릴까요? (되돌리기로 다시 돌아올 수 있어요)")) return; pushUndo(); D = clone(DEFAULT); sel = null; $("len").value = D.length; changed(true); };
+function applyText(s) {
+  try {
+    const o = JSON.parse(s);
+    if (!o || !Array.isArray(o.pose) || !o.pose.length) throw new Error("pose 키가 없어요");
+    o.camera = Array.isArray(o.camera) ? o.camera : []; o.fx = Array.isArray(o.fx) ? o.fx : []; o.length = +o.length || 1.1;
+    pushUndo(); D = o; sel = null; $("len").value = D.length; changed(true); msg("불러왔어요.");
+  } catch (e) { msg("읽을 수 없어요: " + e.message); }
+}
+window.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || (e.target.tagName === "INPUT" && e.target.type !== "range" && e.target.type !== "checkbox")) return;
+  if (e.code === "Space") { e.preventDefault(); $("play").click(); }
+  else if (e.code === "ArrowLeft") { e.preventDefault(); $("stepB").click(); }
+  else if (e.code === "ArrowRight") { e.preventDefault(); $("stepF").click(); }
+  else if (e.code === "Delete" || e.code === "Backspace") { e.preventDefault(); delSel(); }
+  else if ((e.ctrlKey || e.metaKey) && e.code === "KeyZ") { e.preventDefault(); undo(); }
+  else if ((e.ctrlKey || e.metaKey) && e.code === "KeyD") { e.preventDefault(); if (sel && sel.kind === "fx") $("ins").querySelectorAll("button")[1].click(); }
+});
+
+// ======================================================================== the loop
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now;
+  if (playing) {
+    if (T >= D.length) { holdEnd += dt; if (holdEnd > 0.5) { holdEnd = 0; if ($("loop").checked) T = 0; else { playing = false; updatePlay(); } } }
+    else T = Math.min(D.length, T + dt * parseFloat($("speed").value));
+  }
+  $("time").textContent = T.toFixed(3) + " / " + D.length.toFixed(3) + " 초";
+  drawView(); drawTimeline(); drawTop();
+  requestAnimationFrame(frame);
+}
+changed(true);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Acheron_StackMote>꿈조각 {0}/{1}</Acheron_StackMote>
+  <Acheron_NeedStacks>꿈조각 {1}개가 필요합니다 (현재 {0}/{1}). 태도로 공격하거나, 적에게 맞거나, 적을 처치하면 쌓입니다.</Acheron_NeedStacks>
+  <Acheron_UltimateMessage>{0}: "잔몽이여, 붉게 울어라."</Acheron_UltimateMessage>
+  <Acheron_TechniqueUsedUp>오늘 쓸 수 있는 {0}회를 모두 썼습니다. 내일 다시 쓸 수 있습니다.</Acheron_TechniqueUsedUp>
+  <Acheron_TechniqueLeft>비술 오늘 {0}/{1}회 남음</Acheron_TechniqueLeft>
+  <Acheron_DrawLabel>발도</Acheron_DrawLabel>
+  <Acheron_DrawDesc>태도를 뽑습니다. 칼끝이 공간을 찢습니다.</Acheron_DrawDesc>
+  <Acheron_SheatheLabel>납도</Acheron_SheatheLabel>
+  <Acheron_SheatheDesc>태도를 칼집에 넣습니다. 공격하면 자동으로 다시 뽑습니다.</Acheron_SheatheDesc>
+  <Acheron_ChargesLabel>비술 {0}/{1}</Acheron_ChargesLabel>
+  <Acheron_ChargesDesc>평타가 비술이 됩니다. 사라졌다가 대상 앞에 나타나 칼을 뽑아 베고, 일반적인 적은 즉사합니다(보스와 거대한 생물은 큰 상처).
+
+최대 {0}번 연속으로 쓸 수 있고, {1}초마다 1회씩 다시 찹니다. 다 쓰면 칼집째로 때립니다.</Acheron_ChargesDesc>
+  <Acheron_NoCharges>비술 횟수가 없습니다. 2초마다 1회씩 다시 찹니다.</Acheron_NoCharges>
+  <Acheron_DreamPress>베기  ({0}/{1})</Acheron_DreamPress>
+  <Acheron_DreamHint>클릭, 또는 E 키</Acheron_DreamHint>
+  <Acheron_DreamMessage>{0}: "꿈이여, 붉게 피어라."</Acheron_DreamMessage>
+  <Acheron_OutfitFixed>의상이 고정되어 있어 다른 옷은 입을 수 없습니다</Acheron_OutfitFixed>
+</LanguageData>

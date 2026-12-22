@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RimWorld Mods — 모드 갤러리</title>
+<meta name="description" content="laseraugawm의 RimWorld 모드 모음">
+<style>
+:root{--bg:#0e1016;--card:#151925;--line:#252b3b;--text:#e6e9f2;--mute:#8e98b0;--acc:#f5b53d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{max-width:760px;margin:0 auto;padding:56px 20px 18px}header h1{margin:0 0 6px;font-size:30px;letter-spacing:-.5px}header p{margin:0;color:var(--mute)}
+nav{max-width:760px;margin:0 auto;padding:0 20px 8px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}nav a{color:var(--acc);text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:10px 20px 80px;display:flex;flex-direction:column;gap:26px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}.tag{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px}
+.post h2{margin:10px 0 14px;font-size:24px;letter-spacing:-.3px}
+.hero{width:100%;border-radius:12px;border:1px solid var(--line);display:block}.sheet{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:14px;display:block}.cap{margin:6px 0 0;font-size:12.5px;color:var(--mute);text-align:center}
+.lead{font-size:17px;margin:16px 0 8px}ul{margin:8px 0 14px;padding-left:20px;color:#cfd5e6}li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.chip{background:#0f1320;border:1px solid var(--line);border-radius:10px;padding:5px 11px;font-size:12.5px;color:var(--mute)}.chip b{color:var(--text);margin-right:7px;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:8px 0}.links{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0;font-size:14px}.links a{color:var(--acc);text-decoration:none;font-weight:600}.pid{color:var(--mute);font-size:12px}
+footer{max-width:760px;margin:0 auto;padding:0 20px 50px;color:var(--mute);font-size:13px}
+</style></head><body>
+<header><h1>RimWorld Mods</h1><p>직접 만든 RimWorld 모드 모음 — 글처럼 쭉 읽는 갤러리</p></header>
+<nav><a href="#eclipsewarden">EclipseWarden</a><a href="#acheronmod">AcheronMod</a><a href="https://github.com/laseraugawm/rimworld-mods">GitHub</a></nav>
+<main>
+<article class="post" id="eclipsewarden">
+  <div class="meta"><time datetime="2026-12-22">2026-12-22</time><span class="tag">오리지널</span><span class="tag">RimWorld 1.7</span><span class="tag">Harmony</span><span class="tag">한국어/English</span></div>
+  <h2>Vesperine — Eclipse Warden</h2>
+  <img class="hero" src="img/eclipsewarden.png" alt="Vesperine — Eclipse Warden 미리보기" loading="lazy">
+  <p class="lead">개기일식을 테마로 한 완전 오리지널 캐릭터 모드. 사브르·망토·관과 6개의 스킬, 일식 표식 시스템을 담았습니다.</p>
+  <ul><li>스킬 6종: 그림자 걸음 · 코로나 난무 · 개기 장막 · 반영 연쇄 · 태양 플레어 · 개기일식(궁극기)</li><li>일식 표식 3단계 — 표식이 쌓일수록 받는 피해가 증가하고, 반영 연쇄가 표식을 소모해 추가 피해</li><li>VFX 13종(AI 생성 + 코드로 그린 초승달), 사운드 14종(파이썬으로 직접 합성), 컷인 배너</li><li>진행 중인 스킬 연출을 세이브에 저장하도록 구현 (시퀀스 직렬화, 게임 내 미검증)</li><li>ComfyUI + 자체 &#x27;림모드&#x27; 도구로 에셋을 일괄 생성</li></ul>
+  <video class="hero" controls preload="metadata" muted playsinline src="video/eclipsewarden-gameplay.mp4"></video><p class="cap">실제 게임 캡처: 태양 플레어 → 개기일식 궁극기 (7초)</p>
+  <img class="sheet" src="img/eclipsewarden-sheet.png" alt="에셋 미리보기 시트" loading="lazy"><p class="cap">생성한 텍스처 미리보기 시트</p>
+  <div class="chips"><span class="chip"><b>C# 코드</b>1,610줄 / 11파일</span><span class="chip"><b>클래스</b>31</span><span class="chip"><b>Defs XML</b>17</span><span class="chip"><b>이미지</b>34장</span><span class="chip"><b>사운드</b>14개</span><span class="chip"><b>Harmony</b>사용</span><span class="chip"><b>언어</b>English, Korean</span></div>
+  <p class="note">게임 내 실행 검증은 아직 하지 못했습니다(빌드·XML 검증만 통과).</p>
+  <p class="links"><a href="https://github.com/laseraugawm/rimworld-mods/tree/main/EclipseWarden">소스 보기 →</a> <span class="pid">Original.EclipseWarden · v1.0.0</span></p>
+</article>
+<article class="post" id="acheronmod">
+  <div class="meta"><time datetime="2026-12-05">2026-12-05</time><span class="tag">팬 모드(비상업)</span><span class="tag">RimWorld 1.6 / 1.7</span><span class="tag">Harmony</span><span class="tag">한국어 README</span></div>
+  <h2>Acheron&#x27;s Blade and Coat (HSR fan mod)</h2>
+  <img class="hero" src="img/acheron.png" alt="Acheron&#x27;s Blade and Coat (HSR fan mod) 미리보기" loading="lazy">
+  <p class="lead">붕괴: 스타레일의 아케론을 모티브로 한 비상업 팬 모드. 태도와 의상, 발도/납도, 아라사카 중첩, 연출형 궁극기를 구현했습니다.</p>
+  <ul><li>태도(무기)와 코트·의상·머리카락 세트, 발도/납도 버튼과 칼집 표시</li><li>아라사카 중첩(최대 9) 기반 스킬: 팔뢰일섬 · 사위승천 · 특수 추가 공격 · 궁극기</li><li>컷인, 시간 정지, 흑백 연출, 블랙홀/크레이터 이펙트 등 약 28개 소스 파일의 연출 코드</li><li>이 레포에는 코드·Defs·현지화만 포함됩니다 (영상·텍스처·사운드는 비공개)</li></ul>
+  <video class="hero" controls preload="metadata" muted playsinline src="video/acheron-gameplay.mp4"></video><p class="cap">실제 게임 캡처: 궁극기 전체 연출 (약 1분, 소리 없음)</p>
+  
+  <div class="chips"><span class="chip"><b>C# 코드</b>15,684줄 / 28파일</span><span class="chip"><b>클래스</b>59</span><span class="chip"><b>Defs XML</b>16</span><span class="chip"><b>이미지</b>232장</span><span class="chip"><b>사운드</b>23개</span><span class="chip"><b>Harmony</b>사용</span><span class="chip"><b>언어</b>English, Korean (한국어)</span></div>
+  <p class="note">Honkai: Star Rail 및 Acheron은 HoYoverse의 소유이며, 이 모드는 공식과 무관합니다.</p>
+  <p class="links"><a href="https://github.com/laseraugawm/rimworld-mods/tree/main/AcheronMod">소스 보기 →</a> <span class="pid">AcheronFan.AcheronBladeCoat · v2.0.0</span></p>
+</article>
+</main>
+<footer>이 페이지는 <code>docs/build_gallery.py</code> 로 모드 폴더에서 자동 생성됩니다. 모드를 추가하려면 스크립트의 <code>MODS</code> 목록에 항목을 넣고 다시 실행하세요.</footer>
+</body></html>

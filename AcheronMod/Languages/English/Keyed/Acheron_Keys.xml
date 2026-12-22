@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Acheron_StackMote>Dream Fragment {0}/{1}</Acheron_StackMote>
+  <Acheron_NeedStacks>Needs {1} Dream Fragments (now {0}/{1}). Gain stacks by attacking with the katana, being hit by enemies, and killing enemies.</Acheron_NeedStacks>
+  <Acheron_UltimateMessage>{0}: "Slashed Dream Cries in Red."</Acheron_UltimateMessage>
+  <Acheron_TechniqueUsedUp>All {0} uses for today are spent. They come back tomorrow.</Acheron_TechniqueUsedUp>
+  <Acheron_TechniqueLeft>Technique {0}/{1} left today</Acheron_TechniqueLeft>
+  <Acheron_DrawLabel>Draw</Acheron_DrawLabel>
+  <Acheron_DrawDesc>Draw the katana. The cut tears open space.</Acheron_DrawDesc>
+  <Acheron_SheatheLabel>Sheathe</Acheron_SheatheLabel>
+  <Acheron_SheatheDesc>Return the katana to its scabbard. It is drawn again automatically when she attacks.</Acheron_SheatheDesc>
+  <Acheron_ChargesLabel>Technique {0}/{1}</Acheron_ChargesLabel>
+  <Acheron_ChargesDesc>Her basic attack becomes the technique: she vanishes, appears in front of the target, draws and cuts. Normal enemies die outright (bosses and huge creatures take a heavy wound).
+
+Up to {0} in a row; one charge comes back every {1} seconds. With none left she strikes with the sheathed blade.</Acheron_ChargesDesc>
+  <Acheron_NoCharges>No technique charges left. One comes back every 2 seconds.</Acheron_NoCharges>
+  <Acheron_DreamPress>Cut  ({0}/{1})</Acheron_DreamPress>
+  <Acheron_DreamHint>click, or press E</Acheron_DreamHint>
+  <Acheron_DreamMessage>{0}: "Bloom, dream, in red."</Acheron_DreamMessage>
+  <Acheron_OutfitFixed>Her outfit is part of her: she wears nothing else</Acheron_OutfitFixed>
+</LanguageData>

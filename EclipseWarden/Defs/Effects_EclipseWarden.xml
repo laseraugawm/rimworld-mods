@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- golden crescent slash -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_SlashCrescent</defName>
+    <graphicData>
+      <texPath>VFX/EW_SlashCrescent</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(3.6, 3.6)</drawSize>
+      <color>(1.0, 0.77, 0.24, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.08</solidTime>
+    <fadeOutTime>0.24</fadeOutTime>
+    <growthRate>1.4</growthRate>
+  </FleckDef>
+
+  <!-- thin white crescent -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_SlashCrescentThin</defName>
+    <graphicData>
+      <texPath>VFX/EW_SlashCrescentThin</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(3.2, 3.2)</drawSize>
+      <color>(1.0, 1.0, 1.0, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.16</fadeOutTime>
+    <growthRate>1.8</growthRate>
+  </FleckDef>
+
+  <!-- expanding corona ring -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_CoronaRing</defName>
+    <graphicData>
+      <texPath>VFX/EW_CoronaRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(3.0, 3.0)</drawSize>
+      <color>(1.0, 0.8, 0.3, 0.95)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <growthRate>3.0</growthRate>
+  </FleckDef>
+
+  <!-- solar flare burst -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_CoronaFlare</defName>
+    <graphicData>
+      <texPath>VFX/EW_CoronaFlare</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(2.6, 2.6)</drawSize>
+      <color>(1.0, 0.9, 0.55, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.25</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>1.6</growthRate>
+  </FleckDef>
+
+  <!-- umbral violet burst -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_UmbraBurst</defName>
+    <graphicData>
+      <texPath>VFX/EW_UmbraBurst</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(3.4, 3.4)</drawSize>
+      <color>(0.42, 0.24, 0.78, 0.95)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.1</solidTime>
+    <fadeOutTime>0.34</fadeOutTime>
+    <growthRate>2.2</growthRate>
+  </FleckDef>
+
+  <!-- black eclipse disc -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_EclipseDisc</defName>
+    <graphicData>
+      <texPath>VFX/EW_EclipseDisc</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(6.0, 6.0)</drawSize>
+      <color>(0.1, 0.06, 0.19, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0.7</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+    <growthRate>0.2</growthRate>
+  </FleckDef>
+
+  <!-- chain lightning arc -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_LightningArc</defName>
+    <graphicData>
+      <texPath>VFX/EW_LightningArc</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.8, 1.8)</drawSize>
+      <color>(1.0, 0.85, 0.35, 0.95)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.14</fadeOutTime>
+    <growthRate>0.3</growthRate>
+  </FleckDef>
+
+  <!-- hit spark -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_HitSpark</defName>
+    <graphicData>
+      <texPath>VFX/EW_HitSpark</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.6, 1.6)</drawSize>
+      <color>(1.0, 0.95, 0.75, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.005</fadeInTime>
+    <solidTime>0.03</solidTime>
+    <fadeOutTime>0.12</fadeOutTime>
+    <growthRate>3.0</growthRate>
+  </FleckDef>
+
+  <!-- four point glint -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_GlintStar</defName>
+    <graphicData>
+      <texPath>VFX/EW_GlintStar</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.4, 1.4)</drawSize>
+      <color>(1.0, 1.0, 0.9, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.1</solidTime>
+    <fadeOutTime>0.3</fadeOutTime>
+    <growthRate>0.6</growthRate>
+  </FleckDef>
+
+  <!-- drifting shadow wisp -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_ShadowWisp</defName>
+    <graphicData>
+      <texPath>VFX/EW_ShadowWisp</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(1.8, 1.8)</drawSize>
+      <color>(0.3, 0.18, 0.5, 0.85)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.2</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>0.5</growthRate>
+  </FleckDef>
+
+  <!-- ward sigil over allies -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_WardSigil</defName>
+    <graphicData>
+      <texPath>VFX/EW_WardSigil</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(2.4, 2.4)</drawSize>
+      <color>(1.0, 0.77, 0.24, 0.9)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.8</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>0.1</growthRate>
+  </FleckDef>
+
+  <!-- totality dome rim -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_DomeRim</defName>
+    <graphicData>
+      <texPath>VFX/EW_DomeRim</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(22.0, 22.0)</drawSize>
+      <color>(1.0, 0.85, 0.4, 0.8)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>1.2</solidTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <growthRate>0.05</growthRate>
+  </FleckDef>
+
+  <!-- floating ember -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>EW_Ember</defName>
+    <graphicData>
+      <texPath>VFX/EW_Ember</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(0.7, 0.7)</drawSize>
+      <color>(1.0, 0.7, 0.2, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <growthRate>-0.2</growthRate>
+  </FleckDef>
+
+  <EffecterDef>
+    <defName>EW_TotalityDomeEffecter</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>EW_CoronaRing</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>6.0~7.0</scale>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>EW_EclipseDisc</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>1.0~1.0</scale>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>EW_DomeRim</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>1.0~1.0</scale>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>EW_Ember</fleckDef>
+        <burstCount>6~10</burstCount>
+        <scale>0.8~1.4</scale>
+        <positionRadius>6</positionRadius>
+      </li>
+    </children>
+  </EffecterDef>
+</Defs>

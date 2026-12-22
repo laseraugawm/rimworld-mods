@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Dream Fragments. +1 per katana attack, +1 when hit by an enemy, +1 per kill. 9 unlocks the ultimate. -->
+  <HediffDef>
+    <defName>Acheron_SlashedDream</defName>
+    <label>Dream Fragment</label>
+    <description>Gathers as Acheron fights: +1 for each attack with her katana, +1 when an enemy hits her, +1 for each enemy she kills.\n\nThe battle skill deals 6.5 damage per stack. At 9 stacks the ultimate can be used.</description>
+    <hediffClass>AcheronMod.Hediff_Stacks</hediffClass>
+    <defaultLabelColor>(0.85, 0.2, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>9</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+      </li>
+      <li>
+        <minSeverity>9</minSeverity>
+        <label>full</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Invulnerable while the ultimate plays (removed by code; disappears on its own as a safety net) -->
+  <HediffDef>
+    <defName>Acheron_Transcendence</defName>
+    <label>transcendence</label>
+    <description>Acheron is beyond harm while her ultimate plays out.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.3, 0.4)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1400~1400</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

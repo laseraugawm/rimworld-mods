@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <AbilityDef Name="AcheronAbilityBase" Abstract="True">
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+  </AbilityDef>
+
+  <!-- Battle skill -->
+  <AbilityDef ParentName="AcheronAbilityBase">
+    <defName>Acheron_OctoboltFlash</defName>
+    <label>Octobolt Flash</label>
+    <description>Leap to the target, cut it, and leap back, leaving afterimages.\n\nDamage: 6.5 x Dream Fragments (at least 1 stack). +1 Dream Fragment on hit.</description>
+    <iconPath>UI/Acheron/OctoboltFlash</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>9.9</range>
+      <warmupTime>0.2</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AcheronMod.CompProperties_AcheronSkill">
+        <damagePerStack>6.5</damagePerStack>
+        <armorPenetration>0.6</armorPenetration>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- Technique -->
+  <AbilityDef ParentName="AcheronAbilityBase">
+    <defName>Acheron_QuadrivalentAscendance</defName>
+    <label>Quadrivalent Ascendance</label>
+    <description>Her basic attack, from a distance: she vanishes, appears in front of the target, draws and cuts while the world loses its colour. Normal enemies die outright. Reaches 8 cells.
+
+Up to 5 in a row; one charge comes back every 2 seconds.</description>
+    <iconPath>UI/Acheron/Quadrivalent</iconPath>
+    <cooldownTicksRange>20</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>7.9</range>
+      <warmupTime>0.05</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AcheronMod.CompProperties_AcheronTechnique" />
+    </comps>
+  </AbilityDef>
+
+  <!-- Ultimate (self-cast) -->
+  <AbilityDef ParentName="AcheronAbilityBase">
+    <defName>Acheron_SlashedDreamCriesInRed</defName>
+    <label>Slashed Dream Cries in Red</label>
+    <description>Needs 9 Dream Fragments.
+
+Acheron becomes untouchable, grabs her blade and spins once. The circle around her turns into a black hole. One slash shatters the world like glass, revealing crimson space and a black hole behind it. The black hole condenses and explodes.
+
+First a grey wave flows out of her and she draws her blade where she stands. Everything inside the final fireball dies and every thing in it is erased, leaving bare wasteland. Outside it, creatures and buildings take 1000 damage at its edge, falling to 100 at the far corner of the map. (Set spareColonists to true in Defs/Abilities_Acheron.xml to keep your colonists alive, or annihilateMap to false to only kill enemies.)
+
+Uses up all Dream Fragments.</description>
+    <iconPath>UI/Acheron/SlashedDream</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0.9</range>
+      <warmupTime>0.2</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AcheronMod.CompProperties_AcheronUltimate">
+        <requiredStacks>9</requiredStacks>
+        <annihilateMap>true</annihilateMap>
+        <spareColonists>false</spareColonists>
+        <wastelandTerrain>Gravel</wastelandTerrain>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- Special follow-up attack -->
+  <AbilityDef ParentName="AcheronAbilityBase">
+    <defName>Acheron_SpecialFollowUp</defName>
+    <label>Special Follow-up Attack</label>
+    <description>An area attack, aimed at an enemy or at the ground (while aiming: the range, the area and a mark on every enemy it will hit). She draws where she stands and sweeps the blade across once; the stroke flies as far as the skill reaches. Where it was aimed, space tears open and cracks into glass. At the click of her sheath it bursts and a black hole shows through the tear: every enemy in the area and along the stroke takes a heavy hit, then 4 extra cuts land on random enemies while it hangs open. The world slows while it plays out.
+
++1 Dream Fragment if it hits.</description>
+    <iconPath>UI/Acheron/FollowUp</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>14.9</range>
+      <warmupTime>0.3</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AcheronMod.CompProperties_AcheronFollowUp">
+        <radius>7.9</radius>
+        <mainDamage>30</mainDamage>
+        <extraDamage>12</extraDamage>
+        <extraHits>4</extraHits>
+        <customCutInFps>24</customCutInFps> <!-- speed of your own frames in Textures/UI/Acheron/CustomCutIn -->
+        <armorPenetration>0.7</armorPenetration>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

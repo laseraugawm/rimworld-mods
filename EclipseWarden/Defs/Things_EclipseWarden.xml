@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ===== Weapon: Eclipse Saber ===== -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>EW_EclipseSaber</defName>
+    <label>eclipse saber</label>
+    <description>A slender saber whose blade is a black disc ringed with a golden corona. Every strike lays an Eclipse Mark (up to 3 stacks) on the target, and a marked enemy takes more damage from every source.
+
+Grants six skills: Umbral Step, Corona Flurry, Totality Veil, Penumbra Chain, Solar Flare and the ultimate, Totality.</description>
+    <graphicData>
+      <texPath>Weapons/EclipseSaber</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <WorkToMake>32000</WorkToMake>
+      <Mass>1.4</Mass>
+      <MarketValue>2200</MarketValue>
+    </statBases>
+    <equippedAngleOffset>-45</equippedAngleOffset>
+    <weaponTags>
+      <li>MeleeDexterous</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>Melee</li>
+    </weaponClasses>
+    <costList>
+      <Plasteel>80</Plasteel>
+      <Gold>25</Gold>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ChargedShot</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>pommel</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>1.6</cooldownTime>
+      </li>
+      <li>
+        <label>point</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>26</power>
+        <armorPenetration>0.50</armorPenetration>
+        <cooldownTime>1.7</cooldownTime>
+      </li>
+      <li>
+        <label>edge</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>30</power>
+        <armorPenetration>0.45</armorPenetration>
+        <cooldownTime>1.55</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="EclipseWarden.CompProperties_EW_Saber" />
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>EW_UmbralStep</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>EW_CoronaFlurry</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>EW_TotalityVeil</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>EW_PenumbraChain</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>EW_SolarFlare</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>EW_Totality</abilityDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===== Apparel: Vesper Mantle (Shell) ===== -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>EW_VesperMantle</defName>
+    <label>vesper mantle</label>
+    <description>A twilight-violet mantle lined with thread that glints like a corona. Protective and light, it lets its wearer move as if the evening were pushing at their back.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <!-- icon uses the south sprite; worn sprites resolve from wornGraphicPath + _south/_north/_east -->
+      <texPath>Apparel/VesperMantle_south</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Hyperweave>50</Hyperweave>
+      <Plasteel>25</Plasteel>
+      <Gold>8</Gold>
+    </costList>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToMake>16000</WorkToMake>
+      <Mass>1.6</Mass>
+      <ArmorRating_Sharp>0.70</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.60</ArmorRating_Heat>
+      <Insulation_Cold>16</Insulation_Cold>
+      <Insulation_Heat>10</Insulation_Heat>
+      <EquipDelay>2.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>0.35</MoveSpeed>
+      <MeleeDodgeChance>5</MeleeDodgeChance>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/VesperMantle</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>ChargedShot</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ===== Apparel: Eclipse Circlet (Overhead) ===== -->
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>EW_EclipseCirclet</defName>
+    <label>eclipse circlet</label>
+    <description>A thin gold circlet set with a black disc that echoes the moment of totality. It sharpens the wearer's focus and steadies their hand in close combat.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Apparel/EclipseCirclet_south</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Gold>30</Gold>
+      <Plasteel>10</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>0.4</Mass>
+      <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.30</ArmorRating_Heat>
+      <Insulation_Cold>1</Insulation_Cold>
+      <Insulation_Heat>1</Insulation_Heat>
+      <EquipDelay>1.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MeleeHitChance>3</MeleeHitChance>
+      <PsychicSensitivity>-0.2</PsychicSensitivity>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/EclipseCirclet</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>ChargedShot</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ===== Hair ===== -->
+  <HairDef>
+    <defName>EW_VesperineHair</defName>
+    <label>vesperine</label>
+    <styleGender>Any</styleGender>
+    <texPath>Hair/VesperineHair</texPath>
+    <styleTags>
+      <li>HairLong</li>
+    </styleTags>
+  </HairDef>
+</Defs>

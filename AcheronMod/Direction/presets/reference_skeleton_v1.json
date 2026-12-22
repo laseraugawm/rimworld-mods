@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "length": 1.95,
+  "note": "skeleton only (no VFX): wait view -> blade overhead -> step in and cut down -> whip pan right -> cut to the close-up beyond the foe, hold",
+  "pose": [
+    { "t": 0, "x": 0, "z": 0, "ox": 0, "lift": 0, "lean": 8, "crouch": 0.92, "blade": -8, "ease": "smooth" },
+    { "t": 0.07, "x": 0, "z": 0, "ox": -0.05, "lift": 0.02, "lean": 2, "crouch": 0.97, "blade": 45, "ease": "smooth" },
+    { "t": 0.12, "x": 0, "z": 0, "ox": -0.08, "lift": 0.06, "lean": -6, "crouch": 1.02, "blade": 98, "ease": "out" },
+    { "t": 0.15, "x": 0.4, "z": 0, "ox": -0.04, "lift": 0.04, "lean": -2, "crouch": 1, "blade": 104, "ease": "smooth" },
+    { "t": 0.21, "x": 1.2, "z": 0.2, "ox": 0.22, "lift": -0.04, "lean": 22, "crouch": 0.82, "blade": -24, "ease": "out" },
+    { "t": 0.38, "x": 1.6, "z": 0.25, "ox": 0.26, "lift": -0.05, "lean": 20, "crouch": 0.8, "blade": -32, "ease": "smooth" },
+    { "t": 0.41, "x": 22.04, "z": -1.39, "ox": 0.1, "lift": 0, "lean": -4, "crouch": 0.96, "blade": 60, "ease": "hold" },
+    { "t": 0.7, "x": 22.04, "z": -1.39, "ox": 0.05, "lift": 0, "lean": -10, "crouch": 0.95, "blade": 122, "ease": "smooth" },
+    { "t": 1.95, "x": 22.04, "z": -1.39, "ox": 0.05, "lift": 0, "lean": -9, "crouch": 0.96, "blade": 116, "ease": "smooth" }
+  ],
+  "camera": [
+    { "t": 0, "pos": [-2.51, 0.34, -2.09], "look": [13.05, 0.92, 2.08], "fov": 40, "holeX": 0.71, "holeSize": 17.5, "ease": "smooth" },
+    { "t": 0.36, "pos": [-2.3, 0.34, -2.09], "look": [13.4, 0.9, 2.0], "fov": 40, "holeX": 0.71, "holeSize": 17.5, "ease": "smooth" },
+    { "t": 0.55, "pos": [6, 0.5, -4.2], "look": [16, 0.85, 0.6], "fov": 46, "holeX": 0.62, "holeSize": 18.5, "ease": "in" },
+    { "t": 0.69, "pos": [20.2, 0.5, -3.7], "look": [26, 1.1, 2.5], "fov": 46, "holeX": 0.58, "holeSize": 19, "ease": "out" },
+    { "t": 0.7, "pos": [23.3, 0.55, -3.75], "look": [14.97, 0.87, 4.24], "fov": 45.5, "holeX": 0.62, "holeSize": 19, "ease": "hold" },
+    { "t": 1.95, "pos": [23.25, 0.55, -3.72], "look": [14.97, 0.86, 4.24], "fov": 44.5, "holeX": 0.62, "holeSize": 19, "ease": "smooth" }
+  ],
+  "fx": [
+    { "type": "strike", "t": 0.21, "big": false },
+    { "type": "strike", "t": 0.72, "big": true }
+  ]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <EW_Settings_Title>Vesperine — Eclipse Warden</EW_Settings_Title>
+  <EW_Settings_ShowCutIn>Show ultimate cut-in</EW_Settings_ShowCutIn>
+  <EW_Settings_ShowCutIn_Desc>Show the cut-in banner when Totality is cast.</EW_Settings_ShowCutIn_Desc>
+  <EW_Settings_PlaySfx>Play sound effects</EW_Settings_PlaySfx>
+  <EW_Settings_PlaySfx_Desc>Play this mod's sound effects (draw, slashes, skills, ultimate).</EW_Settings_PlaySfx_Desc>
+  <EW_Settings_FriendlyFire>Friendly fire</EW_Settings_FriendlyFire>
+  <EW_Settings_FriendlyFire_Desc>When on, area skills (Solar Flare, Totality, ...) also hurt your own side. Off by default.</EW_Settings_FriendlyFire_Desc>
+  <EW_Settings_Vignette>Vignette strength: {0}</EW_Settings_Vignette>
+  <EW_Settings_Vignette_Desc>Strength of the screen-edge darkening during the ultimate (0 = off, 1 = strongest).</EW_Settings_Vignette_Desc>
+  <EW_Settings_VfxScale>VFX scale: {0}</EW_Settings_VfxScale>
+  <EW_Settings_VfxScale_Desc>Size of the slash and corona effects. Lower it if the screen feels busy.</EW_Settings_VfxScale_Desc>
+  <EW_Settings_MarkMaxStacks>Max Eclipse Mark stacks: {0}</EW_Settings_MarkMaxStacks>
+  <EW_Settings_MarkMaxStacks_Desc>The most Eclipse Mark stacks one target can carry (1-3). The default is 3.</EW_Settings_MarkMaxStacks_Desc>
+  <EW_Settings_Reset>Reset to defaults</EW_Settings_Reset>
+  <EW_Msg_UltCast>{0}: "Totality."</EW_Msg_UltCast>
+  <EW_Msg_MarkStacks>Eclipse Mark {0}/{1}</EW_Msg_MarkStacks>
+  <EW_Msg_NeedSaber>An Eclipse Saber must be equipped.</EW_Msg_NeedSaber>
+</LanguageData>
