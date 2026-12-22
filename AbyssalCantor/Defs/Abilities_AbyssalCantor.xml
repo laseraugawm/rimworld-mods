@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef>
+    <defName>AC_UndertowStep</defName>
+    <label>undertow step</label>
+    <description>Slip into the undertow and rush to the target point, leaving a trail of bubbles. Enemies you pass through are soaked in Brine Mark.
+
+Range 12 · cooldown 10 s · Tide cost 15.
+Builds a little Tide for every enemy marked on the way.</description>
+    <iconPath>UI/AC_UndertowStep</iconPath>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>12</range>
+      <warmupTime>0.15</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AbyssalCantor.CompProperties_AC_UndertowStep">
+        
+        <tideCost>15</tideCost>
+        <markStacks>1</markStacks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>AC_TidalLance</defName>
+    <label>tidal lance</label>
+    <description>Close in and drive the halberd through the target three times: two quick cuts and a heavy thrust that hurls the enemy back two cells.
+
+Hits for 14 / 14 / 21 damage · Tide cost 20 · builds Tide on every hit.</description>
+    <iconPath>UI/AC_TidalLance</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>8</range>
+      <warmupTime>0.3</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AbyssalCantor.CompProperties_AC_TidalLance">
+        
+        <tideCost>20</tideCost>
+        <hits>3</hits>
+        <damage>14</damage>
+        <hitIntervalTicks>8</hitIntervalTicks>
+        <markStacks>1</markStacks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>AC_PressureVeil</defName>
+    <label>pressure veil</label>
+    <description>Wrap yourself and nearby allies in the pressure of the deep. Allies within 5.9 cells gain Pressure Ward for 30 seconds: +40% sharp/blunt armor and -20% incoming damage.
+
+Tide cost 25.</description>
+    <iconPath>UI/AC_PressureVeil</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0</range>
+      <warmupTime>0.4</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetable>false</targetable>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AbyssalCantor.CompProperties_AC_PressureVeil">
+        
+        <tideCost>25</tideCost>
+        <radius>5.9</radius>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>AC_RiftChain</defName>
+    <label>rift chain</label>
+    <description>Tear open a rift at the target and slip through it, then jump rift to rift between up to 5 enemies within 6.9 cells. Each jump slashes the enemy and detonates its Brine Mark.
+
+Tide cost 40 · marked enemies are preferred.</description>
+    <iconPath>UI/AC_RiftChain</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>14</range>
+      <warmupTime>0.35</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AbyssalCantor.CompProperties_AC_RiftChain">
+        
+        <tideCost>40</tideCost>
+        <maxJumps>5</maxJumps>
+        <jumpRadius>6.9</jumpRadius>
+        <damage>12</damage>
+        <consumeMarks>true</consumeMarks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>AC_Maelstrom</defName>
+    <label>maelstrom</label>
+    <description>Open a vortex on the target area. For about a second it drags every enemy within 4.5 cells toward the eye and chews on them, then collapses in a crushing burst.
+
+Tide cost 35 · detonates Brine Marks for extra damage.</description>
+    <iconPath>UI/AC_Maelstrom</iconPath>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>15</range>
+      <warmupTime>0.5</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AbyssalCantor.CompProperties_AC_Maelstrom">
+        
+        <tideCost>35</tideCost>
+        <radius>4.5</radius>
+        <damage>22</damage>
+        <burnChance>0.5</burnChance>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>AC_AbyssalDescent</defName>
+    <label>abyssal descent</label>
+    <description>Ultimate. A cut-in plays as the sea darkens; Nerida sinks the area into a dome of deep water (radius 9.9) that wards allies, then the sea surges up in four tidal waves: every enemy inside takes 38 damage and is hurled outward.
+
+Requires a full Tide gauge (100) · cooldown 2 minutes.</description>
+    <iconPath>UI/AC_AbyssalDescent</iconPath>
+    <cooldownTicksRange>7200</cooldownTicksRange>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>20</range>
+      <warmupTime>1.0</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="AbyssalCantor.CompProperties_AC_AbyssalDescent">
+        
+        <tideCost>100</tideCost>
+        <radius>9.9</radius>
+        <chargeTicks>150</chargeTicks>
+        <domeTicks>90</domeTicks>
+        <damage>38</damage>
+        <allyWardRadius>9.9</allyWardRadius>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

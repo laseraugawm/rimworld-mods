@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AC_BrineMark.label>소금기 표식</AC_BrineMark.label>
+  <AC_BrineMark.description>대상에게 달라붙은 소금물 문양입니다(최대 3중첩). 이동이 느려지고 중첩마다 받는 피해가 10% / 20% / 30% 늘어납니다. 30초 뒤 사라지며 일부 스킬이 소모합니다.</AC_BrineMark.description>
+  <AC_PressureWard.label>수압 가호</AC_PressureWard.label>
+  <AC_PressureWard.description>심해의 수압이 몸을 단단하게 하여 피해 저항을 크게 높입니다. 약 30초 뒤 사라집니다.</AC_PressureWard.description>
+  <AC_Riptide.label>이안류</AC_Riptide.label>
+  <AC_Riptide.description>기술을 쓴 뒤에도 물살이 몸을 끌어당깁니다. 약 20초 동안 이동 속도와 근접 공격 속도가 오릅니다.</AC_Riptide.description>
+  <AC_TideGauge.label>조류</AC_TideGauge.label>
+  <AC_TideGauge.description>조류의 할버드를 든 이에게 차오른 조수입니다. 타격과 스킬로 오르고 스킬로 소모되며, 가만히 있으면 서서히 빠집니다.</AC_TideGauge.description>
+</LanguageData>

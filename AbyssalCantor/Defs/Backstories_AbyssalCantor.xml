@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <BackstoryDef>
+    <defName>AC_Backstory_Child_Lighthouse</defName>
+    <title>lighthouse orphan</title>
+    <titleShort>keeper</titleShort>
+    <description>[PAWN_nameDef] grew up in a cliff-top lighthouse, trimming the lamp and listening to the sea. [PAWN_pronoun] learned to read tides before letters.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Melee>2</Melee>
+      <Artistic>1</Artistic>
+    </skillGains>
+    <spawnCategories>
+      <li>Offworld</li>
+    </spawnCategories>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>AC_Backstory_Adult_Cantor</defName>
+    <title>abyssal cantor</title>
+    <titleShort>cantor</titleShort>
+    <description>[PAWN_nameDef] sang the tide-songs of a drowned order and earned a halberd guarding its last sunken temple. [PAWN_pronoun] fights the way the sea does: patiently, then all at once.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Melee>6</Melee>
+      <Intellectual>2</Intellectual>
+      <Social>1</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>Offworld</li>
+    </spawnCategories>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+  </BackstoryDef>
+</Defs>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AC_Settings_Title>Nerida Vael — Abyssal Cantor</AC_Settings_Title>
+  <AC_TideGauge>Tide</AC_TideGauge>
+  <AC_TideGaugeDesc>Tide builds with every halberd strike and skill hit, and ebbs away when idle. Skills spend Tide; the ultimate needs a full gauge (100).</AC_TideGaugeDesc>
+  <AC_NeedTide>Needs {0} Tide (you have {1}).</AC_NeedTide>
+  <AC_VeilShelters>Pressure Veil shelters {0} ally(ies).</AC_VeilShelters>
+  <AC_Msg_UltCast>{0}: "Abyssal Descent."</AC_Msg_UltCast>
+  <AC_Msg_MarkStacks>Brine Mark {0}/{1}</AC_Msg_MarkStacks>
+  <AC_Msg_NeedSaber>A Tidecaller Halberd must be equipped.</AC_Msg_NeedSaber>
+</LanguageData>

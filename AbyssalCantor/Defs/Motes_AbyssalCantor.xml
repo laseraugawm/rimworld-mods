@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Flipbook motes: every effect is a numbered frame sequence in Textures/Fx/<Name>/ played by AC_FlipbookMote. -->
+  <ThingDef ParentName="MoteBase">
+    <defName>AC_Mote_SlashArc</defName>
+    <thingClass>AbyssalCantor.AC_FlipbookMote</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Fx/SlashArc/f00</texPath>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <mote>
+      <fadeInTime>0</fadeInTime>
+      <solidTime>0.4</solidTime>
+      <fadeOutTime>0.05</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="AbyssalCantor.FlipbookExt">
+        <folder>Fx/SlashArc</folder>
+        <fps>20</fps>
+        <loop>false</loop>
+        <additive>true</additive>
+        <growTo>1</growTo>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="MoteBase">
+    <defName>AC_Mote_Ripple</defName>
+    <thingClass>AbyssalCantor.AC_FlipbookMote</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Fx/Ripple/f00</texPath>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <mote>
+      <fadeInTime>0</fadeInTime>
+      <solidTime>0.75</solidTime>
+      <fadeOutTime>0.05</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="AbyssalCantor.FlipbookExt">
+        <folder>Fx/Ripple</folder>
+        <fps>16</fps>
+        <loop>false</loop>
+        <additive>true</additive>
+        <growTo>1.15</growTo>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="MoteBase">
+    <defName>AC_Mote_Vortex</defName>
+    <thingClass>AbyssalCantor.AC_FlipbookMote</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Fx/Vortex/f00</texPath>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <mote>
+      <fadeInTime>0</fadeInTime>
+      <solidTime>1.0</solidTime>
+      <fadeOutTime>0.05</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="AbyssalCantor.FlipbookExt">
+        <folder>Fx/Vortex</folder>
+        <fps>14</fps>
+        <loop>true</loop>
+        <additive>true</additive>
+        <growTo>1</growTo>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="MoteBase">
+    <defName>AC_Mote_Rift</defName>
+    <thingClass>AbyssalCantor.AC_FlipbookMote</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Fx/Rift/f00</texPath>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <mote>
+      <fadeInTime>0</fadeInTime>
+      <solidTime>0.7</solidTime>
+      <fadeOutTime>0.05</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="AbyssalCantor.FlipbookExt">
+        <folder>Fx/Rift</folder>
+        <fps>15</fps>
+        <loop>false</loop>
+        <additive>true</additive>
+        <growTo>1</growTo>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="MoteBase">
+    <defName>AC_Mote_Wave</defName>
+    <thingClass>AbyssalCantor.AC_FlipbookMote</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Fx/Wave/f00</texPath>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <mote>
+      <fadeInTime>0</fadeInTime>
+      <solidTime>1.1</solidTime>
+      <fadeOutTime>0.05</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="AbyssalCantor.FlipbookExt">
+        <folder>Fx/Wave</folder>
+        <fps>15</fps>
+        <loop>false</loop>
+        <additive>true</additive>
+        <growTo>1</growTo>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="MoteBase">
+    <defName>AC_Mote_Burst</defName>
+    <thingClass>AbyssalCantor.AC_FlipbookMote</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Fx/Burst/f00</texPath>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <mote>
+      <fadeInTime>0</fadeInTime>
+      <solidTime>0.6</solidTime>
+      <fadeOutTime>0.05</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="AbyssalCantor.FlipbookExt">
+        <folder>Fx/Burst</folder>
+        <fps>18</fps>
+        <loop>false</loop>
+        <additive>true</additive>
+        <growTo>1</growTo>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="MoteBase">
+    <defName>AC_Mote_Bubbles</defName>
+    <thingClass>AbyssalCantor.AC_FlipbookMote</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Fx/Bubbles/f00</texPath>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <mote>
+      <fadeInTime>0</fadeInTime>
+      <solidTime>0.6</solidTime>
+      <fadeOutTime>0.05</fadeOutTime>
+    </mote>
+    <modExtensions>
+      <li Class="AbyssalCantor.FlipbookExt">
+        <folder>Fx/Bubbles</folder>
+        <fps>14</fps>
+        <loop>false</loop>
+        <additive>true</additive>
+        <growTo>1</growTo>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

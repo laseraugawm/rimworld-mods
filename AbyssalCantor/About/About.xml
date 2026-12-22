@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Nerida Vael — Abyssal Cantor</name>
+  <author>Original</author>
+  <packageId>Original.AbyssalCantor</packageId>
+  <modVersion>1.0.0</modVersion>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+  </loadAfter>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Nerida Vael — Abyssal Cantor is an original character mod themed on the deep sea: a pearl halberd, tidal waves and a trench-black cloak.
+
+[Equipment]
+- Tidecaller Halberd (melee weapon) — every strike builds Tide and lays Brine Mark; grants six skills.
+- Abyss Cloak (shell apparel) — light and fast.
+- Cantor's Crown (headgear) — better melee accuracy.
+- Cantor hairstyle, Abyss Tile and Pearl Tile floors, and two backstories (lighthouse orphan / abyssal cantor).
+
+[Tide gauge]
+Halberd hits and skill hits fill a 0-100 Tide gauge shown next to the skill buttons. Skills spend Tide (15 / 20 / 25 / 35 / 40) and the ultimate needs a full gauge. It slowly ebbs when idle.
+
+[Brine Mark]
+Halberd strikes stack Brine Mark on enemies (max 3, fades after 30 seconds). Each stack slows the target and raises the damage it takes by 10% / 20% / 30%.
+
+[Skills]
+1. Undertow Step — dash through the current to a point, marking the enemy there.
+2. Tidal Lance — three strikes; the last hurls the enemy back.
+3. Pressure Veil — grant nearby allies Pressure Ward (higher armor, less damage taken).
+4. Rift Chain — slip through rifts and jump between up to 5 enemies, detonating Brine Marks.
+5. Maelstrom — a vortex drags enemies to its eye, then collapses in a crushing burst.
+6. Abyssal Descent (ultimate) — a 36-frame animated cut-in, a dome of deep water and four tidal waves.
+
+[Visuals]
+All effects are frame-by-frame flipbook animations (about 75 frames) with 16 synthesized water sounds. Running skills are saved with the game.
+
+[Settings]
+Cut-in, sound effects, friendly fire, vignette strength, VFX scale, Brine Mark stacks, Tide gauge display and gain rate can all be changed in the mod settings.
+
+Requires Harmony. Safe to add to an existing save. Korean translation included (한국어 지원).</description>
+</ModMetaData>

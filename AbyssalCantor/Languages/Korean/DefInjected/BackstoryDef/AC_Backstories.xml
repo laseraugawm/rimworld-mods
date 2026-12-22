@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AC_Backstory_Child_Lighthouse.title>등대지기 고아</AC_Backstory_Child_Lighthouse.title>
+  <AC_Backstory_Child_Lighthouse.titleShort>등대지기</AC_Backstory_Child_Lighthouse.titleShort>
+  <AC_Backstory_Child_Lighthouse.description>[PAWN_nameDef]은(는) 절벽 위 등대에서 자라며 등불을 돌보고 바다 소리를 들었습니다. [PAWN_pronoun]은(는) 글자보다 먼저 조수를 읽는 법을 배웠습니다.</AC_Backstory_Child_Lighthouse.description>
+  <AC_Backstory_Adult_Cantor.title>심연의 성가대장</AC_Backstory_Adult_Cantor.title>
+  <AC_Backstory_Adult_Cantor.titleShort>성가대장</AC_Backstory_Adult_Cantor.titleShort>
+  <AC_Backstory_Adult_Cantor.description>[PAWN_nameDef]은(는) 가라앉은 결사의 조수 노래를 부르다, 마지막 수몰 신전을 지키며 할버드를 얻었습니다. [PAWN_pronoun]은(는) 바다처럼 싸웁니다. 인내하다가, 한꺼번에.</AC_Backstory_Adult_Cantor.description>
+</LanguageData>

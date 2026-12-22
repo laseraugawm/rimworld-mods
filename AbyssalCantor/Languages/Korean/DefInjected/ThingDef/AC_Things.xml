@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AC_TideHalberd.label>조류의 할버드</AC_TideHalberd.label>
+  <AC_TideHalberd.description>부서지는 파도 모양의 진주빛 날이 달린 키 큰 할버드입니다. 타격할 때마다 조류가 차오르고 대상에게 소금기 표식이 새겨집니다(최대 3중첩). 표식이 있는 적은 모든 피해를 더 받습니다.
+
+조류 게이지로 여섯 가지 스킬을 씁니다: 역류 돌진, 조수의 창, 수압의 장막, 균열 연쇄, 소용돌이, 그리고 궁극기 심연 강하.</AC_TideHalberd.description>
+  <AC_AbyssCloak.label>심해의 망토</AC_AbyssCloak.label>
+  <AC_AbyssCloak.description>발광하는 실이 박힌 심해의 망토입니다. 물처럼 가벼워 조류에 실린 듯 움직일 수 있습니다. 입으면 할버드의 물거품 기운이 두 배로 빨라집니다.</AC_AbyssCloak.description>
+  <AC_CantorCrown.label>성가대장의 관</AC_CantorCrown.label>
+  <AC_CantorCrown.description>진주와 산호로 엮은 심연 성가대장의 관입니다. 집중력을 높이고 근접전에서 손을 안정시켜 줍니다.</AC_CantorCrown.description>
+</LanguageData>

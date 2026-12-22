@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AC_UndertowStep.label>역류 돌진</AC_UndertowStep.label>
+  <AC_UndertowStep.description>역류에 몸을 싣고 대상 지점으로 쇄도하며 물거품 자국을 남깁니다. 지나친 적에게 소금기 표식이 새겨집니다.
+
+사거리 12 · 재사용 10초 · 조류 15 소모.
+지나간 적마다 조류가 조금 차오릅니다.</AC_UndertowStep.description>
+  <AC_TidalLance.label>조수의 창</AC_TidalLance.label>
+  <AC_TidalLance.description>대상에게 파고들어 할버드로 세 번 꿰뚫습니다. 빠른 베기 두 번과, 적을 2칸 밀어내는 묵직한 찌르기 한 번입니다.
+
+피해 14 / 14 / 21 · 조류 20 소모 · 적중마다 조류 획득.</AC_TidalLance.description>
+  <AC_PressureVeil.label>수압의 장막</AC_PressureVeil.label>
+  <AC_PressureVeil.description>심해의 수압으로 자신과 주변 아군을 감쌉니다. 5.9칸 안의 아군이 30초 동안 수압 가호를 얻어 도검·둔기 방어 +40%, 받는 피해 -20%를 받습니다.
+
+조류 25 소모.</AC_PressureVeil.description>
+  <AC_RiftChain.label>균열 연쇄</AC_RiftChain.label>
+  <AC_RiftChain.description>대상 위치에 균열을 열어 그 사이로 빠져나가고, 6.9칸 안의 적 사이를 최대 5번 균열에서 균열로 건너뛰며 벱니다. 한 번 뛸 때마다 적을 베고 소금기 표식을 터뜨립니다.
+
+조류 40 소모 · 표식이 있는 적을 우선합니다.</AC_RiftChain.description>
+  <AC_Maelstrom.label>소용돌이</AC_Maelstrom.label>
+  <AC_Maelstrom.description>대상 지점에 소용돌이를 엽니다. 약 1초 동안 4.5칸 안의 적을 중심으로 끌어당기며 갉아먹다가, 붕괴하며 짓누르는 폭발을 일으킵니다.
+
+조류 35 소모 · 소금기 표식이 있으면 추가 피해.</AC_Maelstrom.description>
+  <AC_AbyssalDescent.label>심연 강하</AC_AbyssalDescent.label>
+  <AC_AbyssalDescent.description>궁극기. 컷인이 흐르며 바다가 어두워지고, 네리다가 일대를 깊은 물의 돔(반경 9.9)으로 가라앉힙니다. 아군에게는 가호가 걸리고, 이어 조수가 네 갈래 해일로 치솟아 안의 모든 적에게 38 피해를 주며 바깥으로 날려 보냅니다.
+
+조류 게이지 가득(100) 필요 · 재사용 2분.</AC_AbyssalDescent.description>
+</LanguageData>

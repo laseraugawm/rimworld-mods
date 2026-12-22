@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AC_Settings_Title>네리다 베일 — 심연의 성가대장</AC_Settings_Title>
+  <AC_TideGauge>조류</AC_TideGauge>
+  <AC_TideGaugeDesc>조류는 할버드 타격과 스킬 적중마다 차오르고, 가만히 있으면 서서히 빠집니다. 스킬은 조류를 소모하며, 궁극기는 게이지가 가득(100) 차야 쓸 수 있습니다.</AC_TideGaugeDesc>
+  <AC_NeedTide>조류 {0} 필요 (현재 {1}).</AC_NeedTide>
+  <AC_VeilShelters>수압의 장막이 아군 {0}명을 감쌉니다.</AC_VeilShelters>
+  <AC_Msg_UltCast>{0}: "심연 강하."</AC_Msg_UltCast>
+  <AC_Msg_MarkStacks>소금기 표식 {0}/{1}</AC_Msg_MarkStacks>
+  <AC_Msg_NeedSaber>조류의 할버드를 장비해야 합니다.</AC_Msg_NeedSaber>
+</LanguageData>

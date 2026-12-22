@@ -5,6 +5,16 @@ import os, re, html, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 MODS = [
+ dict(dir="AbyssalCantor", video="video/abyssalcantor-gameplay.mp4", vcap="실제 게임 캡처: 스킬 5종 → 궁극기 컷인 (약 55초, 소리 없음. 스킬 이펙트는 실시간 재생이라 빠른 틱으로 돌린 캡처에서는 겹쳐 보임)", img="img/abyssalcantor.png", sheet="img/abyssalcantor-sheet.png", date="2026-12-22",
+      tags=["오리지널", "RimWorld 1.7", "Harmony", "한국어/English"],
+      title="Nerida Vael — Abyssal Cantor",
+      lead="EclipseWarden의 다음 단계. 심해 테마 오리지널 캐릭터에 조류 게이지, 프레임 애니메이션 이펙트, 36프레임 애니메이션 컷인을 더했습니다.",
+      points=["조류(Tide) 게이지 0~100: 타격·스킬로 차오르고 스킬이 소모, 궁극기는 가득 차야 발동 (UI 게이지 + 비용 툴팁)",
+              "스킬 6종: 역류 돌진 · 조수의 창 · 수압의 장막 · 균열 연쇄 · 소용돌이(끌어당김) · 심연 강하(해일 4갈래)",
+              "프레임 플립북 이펙트 7종 71프레임 + 컷인 36프레임 (모두 코드로 직접 렌더링한 절차적 아트)",
+              "물 테마 사운드 16종을 numpy로 합성, 장비·아이콘·타일도 스크립트로 생성",
+              "진행 중인 스킬 연출을 세이브에 저장 (EclipseWarden 구조 계승)"],
+      note="스킬 시전·조류 소모·XML/로드 오류 없음은 실제 게임에서 확인했습니다. 컷인 진행 중 렌더링과 영상은 캡처로 확인했고, 사운드 재생과 세이브/로드는 이번 버전에서 검증하지 않았습니다. 스킬 아이콘·장비 그림은 절차적으로 그린 단순한 그림입니다."),
  dict(dir="EclipseWarden", video="video/eclipsewarden-gameplay.mp4", vcap="실제 게임 캡처: 태양 플레어 → 개기일식 궁극기 (7초)", img="img/eclipsewarden.png", sheet="img/eclipsewarden-sheet.png", date="2026-12-22",
       tags=["오리지널", "RimWorld 1.7", "Harmony", "한국어/English"],
       title="Vesperine — Eclipse Warden",

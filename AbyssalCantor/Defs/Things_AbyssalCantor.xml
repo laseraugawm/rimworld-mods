@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ===== Weapon: Eclipse Saber ===== -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>AC_TideHalberd</defName>
+    <label>tidecaller halberd</label>
+    <description>A tall halberd with a pale mother-of-pearl blade shaped like a breaking wave. Every strike builds Tide and lays a Brine Mark on the target (up to 3 stacks); a marked enemy takes more damage from every source.
+
+The Tide gauge powers six skills: Undertow Step, Tidal Lance, Pressure Veil, Rift Chain, Maelstrom and the ultimate, Abyssal Descent.</description>
+    <graphicData>
+      <texPath>Weapons/TideHalberd</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <WorkToMake>32000</WorkToMake>
+      <Mass>1.4</Mass>
+      <MarketValue>2200</MarketValue>
+    </statBases>
+    <equippedAngleOffset>-45</equippedAngleOffset>
+    <weaponTags>
+      <li>MeleeDexterous</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>Melee</li>
+    </weaponClasses>
+    <costList>
+      <Plasteel>80</Plasteel>
+      <Gold>25</Gold>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ChargedShot</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>pommel</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>1.6</cooldownTime>
+      </li>
+      <li>
+        <label>point</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>26</power>
+        <armorPenetration>0.50</armorPenetration>
+        <cooldownTime>1.7</cooldownTime>
+      </li>
+      <li>
+        <label>edge</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>30</power>
+        <armorPenetration>0.45</armorPenetration>
+        <cooldownTime>1.55</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="AbyssalCantor.CompProperties_AC_Halberd" />
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>AC_UndertowStep</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>AC_TidalLance</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>AC_PressureVeil</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>AC_RiftChain</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>AC_Maelstrom</abilityDef>
+      </li>
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>AC_AbyssalDescent</abilityDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===== Apparel: Vesper Mantle (Shell) ===== -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>AC_AbyssCloak</defName>
+    <label>abyss cloak</label>
+    <description>A deep-sea cloak shot through with bioluminescent thread. It is light as water and lets its wearer move as if carried by a current. Wearing it also doubles the rate of the halberd's bubble aura.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <!-- icon uses the south sprite; worn sprites resolve from wornGraphicPath + _south/_north/_east -->
+      <texPath>Apparel/AbyssCloak_south</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Hyperweave>50</Hyperweave>
+      <Plasteel>25</Plasteel>
+      <Gold>8</Gold>
+    </costList>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToMake>16000</WorkToMake>
+      <Mass>1.6</Mass>
+      <ArmorRating_Sharp>0.70</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.60</ArmorRating_Heat>
+      <Insulation_Cold>16</Insulation_Cold>
+      <Insulation_Heat>10</Insulation_Heat>
+      <EquipDelay>2.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>0.35</MoveSpeed>
+      <MeleeDodgeChance>5</MeleeDodgeChance>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/AbyssCloak</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>ChargedShot</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ===== Apparel: Eclipse Circlet (Overhead) ===== -->
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>AC_CantorCrown</defName>
+    <label>cantor's crown</label>
+    <description>A circlet of pearl and coral worn by a cantor of the abyss. It sharpens the wearer's focus and steadies their hand in close combat.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Apparel/CantorCrown_south</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Gold>30</Gold>
+      <Plasteel>10</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>0.4</Mass>
+      <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.30</ArmorRating_Heat>
+      <Insulation_Cold>1</Insulation_Cold>
+      <Insulation_Heat>1</Insulation_Heat>
+      <EquipDelay>1.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MeleeHitChance>3</MeleeHitChance>
+      <PsychicSensitivity>-0.2</PsychicSensitivity>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/CantorCrown</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>PrestigeCombatGear</li>
+      </tags>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>ChargedShot</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ===== Hair ===== -->
+  <HairDef>
+    <defName>AC_CantorHair</defName>
+    <label>vesperine</label>
+    <styleGender>Any</styleGender>
+    <texPath>Hair/CantorHair</texPath>
+    <styleTags>
+      <li>HairLong</li>
+    </styleTags>
+  </HairDef>
+</Defs>

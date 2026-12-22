@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- teal crescent slash -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_SlashArc</defName>
+    <graphicData>
+      <texPath>VFX/AC_SlashArc</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(3.6, 3.6)</drawSize>
+      <color>(0.35, 0.95, 0.85, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.08</solidTime>
+    <fadeOutTime>0.24</fadeOutTime>
+    <growthRate>1.4</growthRate>
+  </FleckDef>
+
+  <!-- thin white crescent -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_SlashArcThin</defName>
+    <graphicData>
+      <texPath>VFX/AC_SlashArcThin</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(3.2, 3.2)</drawSize>
+      <color>(0.9, 1.0, 1.0, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.16</fadeOutTime>
+    <growthRate>1.8</growthRate>
+  </FleckDef>
+
+  <!-- expanding tide ring -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_RippleRing</defName>
+    <graphicData>
+      <texPath>VFX/AC_RippleRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(3.0, 3.0)</drawSize>
+      <color>(0.3, 0.9, 0.85, 0.95)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <growthRate>3.0</growthRate>
+  </FleckDef>
+
+  <!-- tide flare burst -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_TideFlare</defName>
+    <graphicData>
+      <texPath>VFX/AC_TideFlare</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(2.6, 2.6)</drawSize>
+      <color>(0.7, 1.0, 0.95, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>0.25</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>1.6</growthRate>
+  </FleckDef>
+
+  <!-- violet foam burst -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_FoamBurst</defName>
+    <graphicData>
+      <texPath>VFX/AC_FoamBurst</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(3.4, 3.4)</drawSize>
+      <color>(0.45, 0.36, 1.0, 0.95)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.1</solidTime>
+    <fadeOutTime>0.34</fadeOutTime>
+    <growthRate>2.2</growthRate>
+  </FleckDef>
+
+  <!-- deep moon disc -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_MoonDisc</defName>
+    <graphicData>
+      <texPath>VFX/AC_MoonDisc</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(6.0, 6.0)</drawSize>
+      <color>(0.02, 0.1, 0.2, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0.7</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+    <growthRate>0.2</growthRate>
+  </FleckDef>
+
+  <!-- tide arc -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_TideArc</defName>
+    <graphicData>
+      <texPath>VFX/AC_TideArc</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.8, 1.8)</drawSize>
+      <color>(0.4, 0.95, 1.0, 0.95)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.14</fadeOutTime>
+    <growthRate>0.3</growthRate>
+  </FleckDef>
+
+  <!-- hit spark -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_SplashHit</defName>
+    <graphicData>
+      <texPath>VFX/AC_SplashHit</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.6, 1.6)</drawSize>
+      <color>(0.85, 1.0, 1.0, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.005</fadeInTime>
+    <solidTime>0.03</solidTime>
+    <fadeOutTime>0.12</fadeOutTime>
+    <growthRate>3.0</growthRate>
+  </FleckDef>
+
+  <!-- four point glint -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_PearlGlint</defName>
+    <graphicData>
+      <texPath>VFX/AC_PearlGlint</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.4, 1.4)</drawSize>
+      <color>(0.9, 1.0, 0.98, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.1</solidTime>
+    <fadeOutTime>0.3</fadeOutTime>
+    <growthRate>0.6</growthRate>
+  </FleckDef>
+
+  <!-- drifting tide wisp -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_TideWisp</defName>
+    <graphicData>
+      <texPath>VFX/AC_TideWisp</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(1.8, 1.8)</drawSize>
+      <color>(0.1, 0.35, 0.55, 0.85)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.2</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>0.5</growthRate>
+  </FleckDef>
+
+  <!-- ward sigil over allies -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_VeilSigil</defName>
+    <graphicData>
+      <texPath>VFX/AC_VeilSigil</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(2.4, 2.4)</drawSize>
+      <color>(0.35, 0.8, 1.0, 0.9)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.8</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>0.1</growthRate>
+  </FleckDef>
+
+  <!-- abyssal dome rim -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_DomeRim</defName>
+    <graphicData>
+      <texPath>VFX/AC_DomeRim</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(22.0, 22.0)</drawSize>
+      <color>(0.3, 0.85, 0.9, 0.8)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>1.2</solidTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <growthRate>0.05</growthRate>
+  </FleckDef>
+
+  <!-- floating bubble -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>AC_Bubble</defName>
+    <graphicData>
+      <texPath>VFX/AC_Bubble</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(0.7, 0.7)</drawSize>
+      <color>(0.7, 1.0, 0.95, 1.0)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <growthRate>-0.2</growthRate>
+  </FleckDef>
+
+  <EffecterDef>
+    <defName>AC_AbyssalDescentDomeEffecter</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>AC_RippleRing</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>6.0~7.0</scale>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>AC_MoonDisc</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>1.0~1.0</scale>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>AC_DomeRim</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>1.0~1.0</scale>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>AC_Bubble</fleckDef>
+        <burstCount>6~10</burstCount>
+        <scale>0.8~1.4</scale>
+        <positionRadius>6</positionRadius>
+      </li>
+    </children>
+  </EffecterDef>
+</Defs>

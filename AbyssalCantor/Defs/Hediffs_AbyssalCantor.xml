@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Brine Mark: stack = severity 0.34 / 0.67 / 1.0. Incoming-damage bonus (+10/20/30%) is applied by a Harmony patch. -->
+  <HediffDef>
+    <defName>AC_BrineMark</defName>
+    <label>brine mark</label>
+    <description>Salt-water sigils clinging to the target (up to 3 stacks). They slow movement and amplify the damage the target takes by 10% / 20% / 30% per stack. Fade after 30 seconds, and certain skills consume them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.25, 0.85, 0.80)</defaultLabelColor>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+    <initialSeverity>0.34</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1800~1800</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+        <label>1 stack</label>
+        <statFactors>
+          <MoveSpeed>0.90</MoveSpeed>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>2 stacks</label>
+        <statFactors>
+          <MoveSpeed>0.80</MoveSpeed>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>0.95</minSeverity>
+        <label>3 stacks (max)</label>
+        <statFactors>
+          <MoveSpeed>0.70</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>AC_PressureWard</defName>
+    <label>pressure ward</label>
+    <description>The pressure of the deep hardens the body and greatly raises resistance to damage. Fades after about 30 seconds.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.70, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1800~1800</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.30</ArmorRating_Heat>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.80</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>AC_Riptide</defName>
+    <label>riptide</label>
+    <description>A current still pulls at the wielder after a technique. Movement speed and melee attack speed increase for about 20 seconds.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.60, 0.95, 0.90)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1200~1200</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>1.0</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MeleeCooldownFactor>0.75</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- Tide: the wielder's resource (0-100 = severity 0-1). Built by melee hits and skills, spent by skills, drains slowly out of combat. -->
+  <HediffDef>
+    <defName>AC_TideGauge</defName>
+    <label>tide</label>
+    <description>The tide gathered in the Tidecaller Halberd's wielder. Strikes and skills raise it; skills spend it. It slowly ebbs away when idle.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.25, 0.85, 0.80)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <initialSeverity>0.1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.5</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+</Defs>

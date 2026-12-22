@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TerrainDef ParentName="FloorBase">
+    <defName>AC_AbyssTile</defName>
+    <label>abyss tile</label>
+    <description>Floor tiles of polished blue-black stone with faint teal veins, like the floor of a deep trench.</description>
+    <texturePath>Terrain/AC_AbyssTile</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>245</renderPrecedence>
+    <pathCost>0</pathCost>
+    <statBases>
+      <Beauty>3</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+      <WorkToBuild>500</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>6</Steel>
+      <Gold>1</Gold>
+    </costList>
+    <researchPrerequisites>
+      <li>Smithing</li>
+    </researchPrerequisites>
+    <uiOrder>2040</uiOrder>
+  </TerrainDef>
+
+  <TerrainDef ParentName="FloorBase">
+    <defName>AC_PearlTile</defName>
+    <label>pearl tile</label>
+    <description>Floor tiles of dark stone inlaid with a mother-of-pearl wave pattern. A room paved with them feels like a drowned temple.</description>
+    <texturePath>Terrain/AC_PearlTile</texturePath>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>246</renderPrecedence>
+    <pathCost>0</pathCost>
+    <statBases>
+      <Beauty>5</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+      <WorkToBuild>700</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>6</Steel>
+      <Gold>3</Gold>
+    </costList>
+    <researchPrerequisites>
+      <li>Smithing</li>
+    </researchPrerequisites>
+    <uiOrder>2041</uiOrder>
+  </TerrainDef>
+</Defs>
